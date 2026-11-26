@@ -28,7 +28,7 @@ export function ProductArt({
       <span className="font-serif text-lg leading-tight text-white/95 drop-shadow-sm">
         {name}
       </span>
-      <span className="absolute top-3 right-3 rounded bg-black/25 px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-white uppercase">
+      <span className="absolute top-3 right-3 rounded-full bg-black/25 px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-white uppercase">
         Foto demo
       </span>
     </div>

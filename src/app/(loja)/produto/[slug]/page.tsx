@@ -154,7 +154,7 @@ export default async function ProdutoPage({
               {p.diet.map((d) => (
                 <li
                   key={d.code}
-                  className="border-leaf-500/50 text-forest-700 rounded border px-2 py-1 text-xs"
+                  className="border-leaf-500/50 text-forest-700 rounded-full border px-2 py-1 text-xs"
                 >
                   {d.name}
                 </li>

@@ -66,15 +66,15 @@ export function ProductTile({
           </span>
         )}
         {soldOut ? (
-          <span className="bg-ink-900/80 absolute bottom-3 left-3 rounded px-2 py-1 text-xs font-medium text-white">
+          <span className="bg-ink-900/80 absolute bottom-3 left-3 rounded-full px-2 py-1 text-xs font-medium text-white">
             Esgotado
           </span>
         ) : product.madeToOrder || product.quoteOnly ? (
-          <span className="bg-terracotta-500 absolute bottom-3 left-3 rounded px-2 py-1 text-xs font-medium text-white">
+          <span className="bg-terracotta-500 absolute bottom-3 left-3 rounded-full px-2 py-1 text-xs font-medium text-white">
             Sob encomenda
           </span>
         ) : product.inSeason ? (
-          <span className="bg-leaf-700 absolute bottom-3 left-3 rounded px-2 py-1 text-xs font-medium text-white">
+          <span className="bg-leaf-700 absolute bottom-3 left-3 rounded-full px-2 py-1 text-xs font-medium text-white">
             Época de colheita
           </span>
         ) : null}

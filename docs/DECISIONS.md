@@ -205,3 +205,9 @@ Toda página especial pode abrir com vídeo, como a home (D-041). O comportament
 - **Menu:** o topo mostra só o essencial (Loja, BOX, Chef em casa, Encomendas). O resto fica agrupado num painel único: "Explorar" no computador e "Menu" no celular, com Comprar, Serviços, Aprender e Sua conta. A barra de baixo do celular continua igual.
 - **Compartilhar:** botão no produto, no Natal e no Chef Emkasa. No celular usa o compartilhamento do próprio aparelho; no computador, WhatsApp, Facebook e copiar link. O link leva a origem "compartilhar", que aparece no Radar da loja.
 - **Chef Emkasa sem 3D:** a mesa posta em 3D saiu da página a pedido do Paulo; a abertura em vídeo (D-050) ficou.
+
+## D-052 — Cantos mais arredondados no site todo · **Aceita (20/11/2026)**
+Sugestão de um amigo do Paulo (designer de produto): componentes com bordas arredondadas passam mais confiança. As duas medidas centrais subiram: `--radius-control` de 6 para 14 px (botões, campos, menus) e `--radius-media` de 12 para 22 px (cartões e fotos). Etiquetas como DEMO, EM BREVE, Esgotado e os selos dos produtos viraram pílulas. Componentes novos usam sempre essas duas medidas ou `rounded-full`, nunca um canto fixo pequeno.
+
+## D-053 — Natal com a mesa de Natal em movimento · **Aceita (26/11/2026)**
+A foto da mesa de Natal enviada pelo Paulo virou o rosto da campanha. Na página `/natal`, um vídeo feito da própria foto abre a página: no computador, uma aproximação lenta e contínua da mesa; no celular, o quadro passeia do peru até o bolo e volta (laço de 14 s, `VideoBackdrop`, D-050). A árvore 3D com os presentes desceu para logo abaixo da abertura. Na home, o destaque de Natal ganhou a foto como fundo, com zoom lento em CSS (sem vídeo, para não pesar), a neve que desvia do dedo, o varal de luzes e a contagem de dias para o Natal. As duas levam "Imagem ilustrativa", porque a foto mostra pratos que podem não estar no cardápio real.

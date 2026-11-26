@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const BULBS = [
   "#ffd27a",
@@ -12,13 +13,32 @@ const BULBS = [
   "#ff8ad8",
 ];
 
+/** Dias até a noite de Natal (24/12), no horário de Brasília. */
+function daysToChristmas(now: Date): number {
+  const year = now.getUTCFullYear();
+  let eve = Date.UTC(year, 11, 24, 3);
+  if (now.getTime() > Date.UTC(year, 11, 26, 3))
+    eve = Date.UTC(year + 1, 11, 24, 3);
+  return Math.max(0, Math.ceil((eve - now.getTime()) / 86_400_000));
+}
+
 /**
- * Chamada de Natal na home: neve em canvas 2D que desvia do dedo ou do mouse
- * e um varal de luzes. Leve de propósito (sem WebGL): o 3D fica na página /natal.
+ * Chamada de Natal na home (D-053): a foto da mesa de Natal em movimento lento,
+ * neve em canvas 2D que desvia do dedo ou do mouse, varal de luzes e a
+ * contagem para o Natal. Leve de propósito (sem WebGL nem vídeo): o 3D e o
+ * vídeo ficam na página /natal.
  */
 export function NatalBanner() {
   const boxRef = useRef<HTMLAnchorElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [days, setDays] = useState<number | null>(null);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() =>
+      setDays(daysToChristmas(new Date())),
+    );
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   useEffect(() => {
     const box = boxRef.current;
@@ -120,12 +140,20 @@ export function NatalBanner() {
       <Link
         ref={boxRef}
         href="/natal"
-        className="group relative block overflow-hidden rounded-(--radius-media) px-6 pt-14 pb-8 text-[#faf6ee] sm:px-12 sm:pt-16 sm:pb-12"
-        style={{
-          background:
-            "radial-gradient(90% 120% at 85% 20%, #7a1a22 0%, #3d1216 38%, #0f2419 100%)",
-        }}
+        className="group relative isolate flex min-h-[34rem] items-end overflow-hidden rounded-(--radius-media) text-[#faf6ee] shadow-[0_30px_80px_-30px_rgba(61,18,22,0.8)] sm:min-h-[30rem] md:items-center"
       >
+        {/* a mesa de Natal, em zoom lento e contínuo */}
+        <Image
+          src="/fotos/ceia-natal.webp"
+          alt="Mesa de Natal com peru assado, figos, minissanduíches e bolo"
+          fill
+          sizes="(min-width: 1152px) 1104px, 100vw"
+          className="natal-kenburns -z-20 object-cover object-[28%_center] md:object-center"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-[#1a0a0c] via-[#3d1216]/60 to-transparent md:bg-gradient-to-r md:from-[#1a0a0c]/95 md:via-[#3d1216]/60 md:to-transparent"
+        />
         <canvas
           ref={canvasRef}
           aria-hidden="true"
@@ -150,19 +178,34 @@ export function NatalBanner() {
             />
           ))}
         </span>
-        <span className="relative flex max-w-xl flex-col gap-3">
-          <span className="text-xs font-semibold tracking-widest text-[#f3dfa2] uppercase">
-            Natal Emkasa
+        <span className="relative flex max-w-xl flex-col gap-4 px-6 pt-40 pb-8 sm:px-12 sm:pb-12 md:py-14">
+          <span className="flex flex-wrap items-center gap-3">
+            <span className="flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-[#f3dfa2] uppercase">
+              <span aria-hidden="true" className="fit-dot" />
+              Natal Emkasa
+            </span>
+            {days !== null && days > 0 && (
+              <span className="rounded-full border border-[#f3dfa2]/40 bg-[#1a0a0c]/40 px-3 py-1 text-xs font-medium text-[#faf6ee] backdrop-blur-sm">
+                {days === 1 ? "Falta 1 dia" : `Faltam ${days} dias`} para o
+                Natal
+              </span>
+            )}
           </span>
-          <span className="font-serif text-3xl leading-tight sm:text-5xl">
-            A ceia deste ano já tem lugar.
+          <span className="font-serif text-4xl leading-[1.05] sm:text-6xl">
+            A mesa que a sua família{" "}
+            <em className="text-[#f3dfa2]">vai lembrar.</em>
           </span>
-          <span className="text-[#faf6ee]/80 sm:text-lg">
-            Ceia Natural Emkasa e Ceia Tradicional, sob encomenda.
+          <span className="text-[#faf6ee]/85 sm:text-lg">
+            Ceia Natural Emkasa e Ceia Tradicional, preparadas pela cozinha da
+            Chef Angela, sob encomenda.
           </span>
-          <span className="mt-2 inline-flex min-h-11 w-fit items-center rounded-full bg-[#f3dfa2] px-6 font-semibold text-[#3d1216] transition-transform group-hover:translate-x-1 group-active:scale-[0.97]">
-            Ver o Natal →
+          <span className="mt-1 inline-flex min-h-12 w-fit items-center gap-2 rounded-full bg-[#f3dfa2] px-6 font-semibold text-[#3d1216] shadow-[0_0_28px_rgba(243,223,162,0.45)] transition-transform group-hover:translate-x-1 group-active:scale-[0.97]">
+            Ver as ceias de Natal
+            <span aria-hidden="true">→</span>
           </span>
+        </span>
+        <span className="absolute right-4 bottom-3 text-[11px] text-[#faf6ee]/55">
+          Imagem ilustrativa
         </span>
       </Link>
     </section>

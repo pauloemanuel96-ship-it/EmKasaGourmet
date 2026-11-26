@@ -94,7 +94,7 @@ export function PhotoManager({
                   className="object-cover"
                 />
                 {m.isCover && (
-                  <span className="bg-forest-900 text-cream-50 absolute top-2 left-2 rounded px-2 py-0.5 text-xs font-medium">
+                  <span className="bg-forest-900 text-cream-50 absolute top-2 left-2 rounded-full px-2 py-0.5 text-xs font-medium">
                     Principal
                   </span>
                 )}

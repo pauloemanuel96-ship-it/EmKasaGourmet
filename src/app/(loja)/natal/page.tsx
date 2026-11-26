@@ -1,3 +1,4 @@
+import { VideoBackdrop } from "@/components/loja/video-backdrop";
 import { ShareButton } from "@/components/loja/share-button";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -135,36 +136,78 @@ export default async function NatalPage() {
 
   return (
     <main className="bg-[#08130d] text-[#faf6ee]">
+      {/* Abertura em vídeo (D-053): a mesa de Natal em movimento lento */}
+      <section
+        aria-label="Natal Emkasa"
+        className="relative isolate flex min-h-[calc(100svh-9rem)] items-end overflow-hidden md:min-h-[calc(100svh-6.5rem)] md:items-center"
+      >
+        <VideoBackdrop
+          base="/video/natal"
+          poster="/video/natal-poster.webp"
+          alt="Mesa de Natal com peru assado, figos, minissanduíches e bolo"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-[#08130d] via-[#08130d]/70 to-[#08130d]/0 md:bg-gradient-to-r md:from-[#08130d]/95 md:via-[#3d1216]/55 md:to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-[#08130d]"
+        />
+        <div className="mx-auto w-full max-w-6xl px-4 pt-56 pb-12 sm:px-6 md:py-16">
+          <div className="flex max-w-xl flex-col gap-5">
+            <p
+              className="flex items-center gap-2 text-xs font-semibold tracking-widest uppercase"
+              style={{ color: GOLD }}
+            >
+              <span aria-hidden="true" className="fit-dot" />
+              Natal Emkasa
+            </p>
+            <h1 className="text-4xl text-[#faf6ee] sm:text-6xl">
+              A ceia que cuida de quem{" "}
+              <em style={{ color: GOLD }}>senta à mesa.</em>
+            </h1>
+            <p className="text-base text-[#faf6ee]/85 sm:text-lg">
+              Ceia Natural Emkasa e Ceia Tradicional, preparadas pela cozinha da
+              Chef Angela, sob encomenda.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              {order("Encomendar minha ceia")}
+              <a
+                href="#cardapio"
+                className="inline-flex min-h-11 items-center rounded-full border border-[#faf6ee]/40 bg-[#08130d]/30 px-6 font-medium text-[#faf6ee] backdrop-blur-sm"
+              >
+                Ver o cardápio
+              </a>
+              <ShareButton
+                tone="dark"
+                title="Natal Emkasa"
+                text="A ceia de Natal da Emkasa, natural e sob encomenda:"
+                path="/natal"
+              />
+            </div>
+          </div>
+        </div>
+        <p className="absolute bottom-3 left-4 text-[11px] text-[#faf6ee]/55 sm:left-6">
+          Imagem ilustrativa
+        </p>
+      </section>
+
+      {/* A árvore 3D desce para logo abaixo da abertura */}
       <NatalStage gifts={gifts}>
         <p
           className="text-xs font-semibold tracking-widest uppercase"
           style={{ color: GOLD }}
         >
-          Natal Emkasa
+          A árvore Emkasa
         </p>
-        <h1 className="text-4xl text-[#faf6ee] sm:text-6xl">
-          A ceia que cuida de quem{" "}
-          <em style={{ color: GOLD }}>senta à mesa.</em>
-        </h1>
+        <h2 className="text-3xl text-[#faf6ee] sm:text-5xl">
+          Abra os presentes.
+        </h2>
         <p className="text-base text-[#faf6ee]/85 sm:text-lg">
-          Ceia Natural Emkasa e Ceia Tradicional, preparadas pela cozinha da
-          Chef Angela, sob encomenda.
+          Cada presente da árvore revela uma parte do seu Natal: as ceias, o
+          cardápio e a sua encomenda.
         </p>
-        <div className="flex flex-wrap items-center gap-3">
-          {order("Encomendar minha ceia")}
-          <a
-            href="#cardapio"
-            className="inline-flex min-h-11 items-center rounded-full border border-[#faf6ee]/40 px-6 font-medium text-[#faf6ee]"
-          >
-            Ver o cardápio
-          </a>
-          <ShareButton
-            tone="dark"
-            title="Natal Emkasa"
-            text="A ceia de Natal da Emkasa, natural e sob encomenda:"
-            path="/natal"
-          />
-        </div>
       </NatalStage>
 
       <section
