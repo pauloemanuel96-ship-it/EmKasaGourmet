@@ -36,7 +36,7 @@ export const leadSchema = z.object({
       "Informe o celular com DDD, só números.",
     ),
   consent: z.literal(true, "Marque a caixa para receber as ofertas."),
-  campaign: z.enum(["black-friday", "geral"]),
+  campaign: z.enum(["black-friday", "geral", "natal"]),
 });
 
 /** Lê a origem enviada pelo navegador e descarta o que não for esperado. */

@@ -63,6 +63,10 @@
 - 🔴 Pratos das ceias e avulsos (entradas, principais, sobremesas): cadastrar no painel em Encomendas e marcar a campanha "Natal". Sem isso a página mostra "Cardápio chegando".
 - 🔴 WhatsApp oficial: sem o número, o botão de encomenda aparece como "Encomendas abrem em breve".
 - 🟠 Prazo final de encomenda e formas de retirada ou entrega do Natal.
+- 🔴 Preços de Aracaju dos 8 pratos do cardápio de Natal (D-054). Hoje aparecem "Preço sob consulta"; os valores da Carmelita (Rio) não foram usados.
+- 🟠 Arroz natalino: rendimento (o cardápio de referência não informa).
+- 🟠 Ingredientes e alergênicos de cada prato de Natal, para cadastrar no painel quando o cardápio for para o banco.
+- 🟠 Enviar o cardápio completo para quem se cadastrou em "Cardápio de Natal" (painel → Contatos).
 - ⚪ Ligar e desligar a chamada da home pelo painel (hoje é uma linha em `src/modules/campanhas/home-campaign.ts`).
 
 ## Frentes pedidas em 16/11/2026 (ordem sugerida de construção)

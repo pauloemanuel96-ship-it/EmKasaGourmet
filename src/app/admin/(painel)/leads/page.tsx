@@ -14,6 +14,7 @@ const when = new Intl.DateTimeFormat("pt-BR", {
 const CAMPAIGN: Record<string, string> = {
   "black-friday": "Black Friday",
   geral: "Descontos e promoções",
+  natal: "Cardápio de Natal",
 };
 
 export default function LeadsPage() {

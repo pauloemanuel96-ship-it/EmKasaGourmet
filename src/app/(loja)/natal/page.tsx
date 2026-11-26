@@ -7,6 +7,7 @@ import {
   NatalStage,
   type GiftReveal,
 } from "@/components/loja/natal/natal-stage";
+import { NatalMenu } from "@/components/loja/natal/natal-menu";
 import { ProductImage } from "@/components/loja/product-image";
 import { formatCents } from "@/lib/money";
 import { getStoreCatalog } from "@/modules/catalogo/store";
@@ -210,8 +211,10 @@ export default async function NatalPage() {
         </p>
       </NatalStage>
 
+      <NatalMenu whatsapp={catalog.whatsapp} />
+
       <section
-        id="cardapio"
+        id="ceias"
         aria-labelledby="cardapio-titulo"
         className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-16 sm:px-6"
       >
