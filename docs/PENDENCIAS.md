@@ -63,6 +63,8 @@
 - 🔴 Pratos das ceias e avulsos (entradas, principais, sobremesas): cadastrar no painel em Encomendas e marcar a campanha "Natal". Sem isso a página mostra "Cardápio chegando".
 - 🔴 WhatsApp oficial: sem o número, o botão de encomenda aparece como "Encomendas abrem em breve".
 - 🟠 Prazo final de encomenda e formas de retirada ou entrega do Natal.
+- 🔴 Fotos de Natal (D-055): combos de tilápia e de bacalhau (cota de imagens do Canva acabou), Farofa Natalina, pudim e pavê. As 4 fotos de combo geradas no Canva (frango, strogonoff, medalhão, vegetariano) precisam ser baixadas pelo Paulo e salvas na pasta do projeto para entrarem no site.
+- 🔴 Preço do pudim e do pavê (D-055).
 - 🔴 Preços de Aracaju dos 8 pratos do cardápio de Natal (D-054). Hoje aparecem "Preço sob consulta"; os valores da Carmelita (Rio) não foram usados.
 - 🟠 Arroz natalino: rendimento (o cardápio de referência não informa).
 - 🟠 Ingredientes e alergênicos de cada prato de Natal, para cadastrar no painel quando o cardápio for para o banco.

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { STORAGE_LABEL, productBySlug, type Storage } from "@/demo/data";
 import { availableOf, cartLines, demo, useDemo } from "@/demo/store";
 import { formatCents } from "@/lib/money";
+import { NATAL_COMBO_MIN } from "@/modules/natal/menu";
+import { natalCombo } from "@/modules/natal/combo";
 
 export function CartView() {
   const lines = useDemo(cartLines);
@@ -32,6 +34,8 @@ export function CartView() {
     groups.set(st, [...(groups.get(st) ?? []), l]);
   }
   const subtotal = lines.reduce((t, l) => t + l.priceCents * l.quantity, 0);
+  const combo = natalCombo(lines);
+  const pending = lines.some((l) => l.pricePending);
 
   return (
     <div className="mt-8 flex flex-col gap-8">
@@ -57,7 +61,10 @@ export function CartView() {
                     {l.name}
                   </Link>
                   <p className="text-ink-600 text-sm">
-                    {l.unitLabel} · {formatCents(l.priceCents)}
+                    {l.unitLabel} ·{" "}
+                    {l.pricePending
+                      ? "Preço a definir"
+                      : formatCents(l.priceCents)}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
@@ -90,7 +97,9 @@ export function CartView() {
                     </button>
                   </div>
                   <p className="w-24 text-right font-medium">
-                    {formatCents(l.priceCents * l.quantity)}
+                    {l.pricePending
+                      ? "A confirmar"
+                      : formatCents(l.priceCents * l.quantity)}
                   </p>
                 </div>
               </li>
@@ -104,9 +113,33 @@ export function CartView() {
           embalagens separadas; guarde os congelados primeiro.
         </p>
       )}
+      {combo.count > 0 && (
+        <p
+          className={`rounded-(--radius-control) p-4 text-sm ${combo.active ? "bg-leaf-500/15 text-forest-900" : "bg-sand-200/60 text-ink-600"}`}
+        >
+          {combo.active
+            ? `Monte seu combo: ${combo.count} pratos individuais de Natal, 5% de desconto${combo.discountCents > 0 ? ` (– ${formatCents(combo.discountCents)})` : " nos itens com preço definido"}.`
+            : `Monte seu combo: com ${NATAL_COMBO_MIN} pratos individuais de Natal diferentes você ganha 5% de desconto. Falta${combo.missing > 1 ? "m" : ""} ${combo.missing}.`}{" "}
+          {!combo.active && (
+            <Link href="/natal#cardapio" className="font-medium underline">
+              Ver o cardápio
+            </Link>
+          )}
+        </p>
+      )}
+      {pending && (
+        <p className="bg-sand-200/60 text-ink-600 rounded-(--radius-control) p-4 text-sm">
+          Alguns itens ainda estão com o preço a definir. Eles ficam no seu
+          pedido e o valor é confirmado com você antes da entrega.
+        </p>
+      )}
       <div className="border-sand-200 flex flex-wrap items-center justify-between gap-4 border-t pt-6">
         <p className="text-lg">
-          Subtotal <strong>{formatCents(subtotal)}</strong>
+          Subtotal{" "}
+          <strong>{formatCents(subtotal - combo.discountCents)}</strong>
+          {combo.discountCents > 0 && (
+            <span className="text-leaf-700 ml-2 text-sm">com 5% do combo</span>
+          )}
         </p>
         <Link
           href="/checkout"

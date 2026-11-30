@@ -17,7 +17,8 @@ export const metadata: Metadata = {
 };
 
 function priceLine(p: StoreProduct) {
-  if (p.priceCents === null) return "Sob orçamento";
+  if (p.priceCents === null)
+    return p.quoteOnly ? "Sob orçamento" : "Preço a definir";
   return `${p.quoteOnly ? "A partir de " : ""}${formatCents(p.priceCents)}`;
 }
 

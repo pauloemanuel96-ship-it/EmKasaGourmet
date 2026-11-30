@@ -196,11 +196,11 @@ export function NatalBanner() {
             <em className="text-[#f3dfa2]">vai lembrar.</em>
           </span>
           <span className="text-[#faf6ee]/85 sm:text-lg">
-            Ceia Natural Emkasa e Ceia Tradicional, preparadas pela cozinha da
-            Chef Angela, sob encomenda.
+            Combos para 6 pessoas a partir de R$ 450 ou monte o seu com 3 pratos
+            e ganhe 5%. Encomendas até 23 de dezembro.
           </span>
           <span className="mt-1 inline-flex min-h-12 w-fit items-center gap-2 rounded-full bg-[#f3dfa2] px-6 font-semibold text-[#3d1216] shadow-[0_0_28px_rgba(243,223,162,0.45)] transition-transform group-hover:translate-x-1 group-active:scale-[0.97]">
-            Ver as ceias de Natal
+            Montar minha ceia
             <span aria-hidden="true">→</span>
           </span>
         </span>

@@ -18,6 +18,7 @@ import {
   type Storage,
 } from "./data";
 import type { BoxItem, Member } from "./logic";
+import { natalCombo } from "@/modules/natal/combo";
 
 export type OrderStatus =
   "pago" | "em_preparo" | "saiu_para_entrega" | "entregue" | "cancelado";
@@ -32,6 +33,8 @@ export type CartSnap = {
   priceCents: number;
   storage: Storage;
   madeToOrder: boolean;
+  /** Produto ainda sem preço: entra no carrinho com o valor a confirmar. */
+  pricePending?: boolean;
 };
 
 export type OrderLine = {
@@ -40,6 +43,7 @@ export type OrderLine = {
   unitLabel: string;
   priceCents: number;
   quantity: number;
+  pricePending?: boolean;
 };
 
 export type Order = {
@@ -182,8 +186,9 @@ export function cartLines(s: DemoState): OrderLine[] {
           slug: c.slug,
           name: c.snap.name,
           unitLabel: c.snap.unitLabel,
-          priceCents: c.snap.priceCents,
+          priceCents: c.snap.pricePending ? 0 : c.snap.priceCents,
           quantity: c.quantity,
+          ...(c.snap.pricePending ? { pricePending: true } : {}),
         };
       }
       return {
@@ -299,7 +304,9 @@ export const demo = {
 
     const subtotal = lines.reduce((t, l) => t + l.priceCents * l.quantity, 0);
     const discount =
-      input.usePoints && state.points >= 250 ? Math.round(subtotal * 0.1) : 0;
+      (input.usePoints && state.points >= 250
+        ? Math.round(subtotal * 0.1)
+        : 0) + natalCombo(lines).discountCents;
     const total = subtotal + zone.feeCents - discount;
     const number = `EMK-${String(1000 + state.orders.length + 1)}`;
 
@@ -326,7 +333,8 @@ export const demo = {
         origin: "loja",
       };
       const earned = Math.floor(total / 100) * CLUB_POINTS_PER_REAL;
-      const points = s.points - (discount > 0 ? 250 : 0) + earned;
+      const usedPoints = input.usePoints && s.points >= 250;
+      const points = s.points - (usedPoints ? 250 : 0) + earned;
       return log(
         { ...s, stock, cart: [], orders: [order, ...s.orders], points },
         {

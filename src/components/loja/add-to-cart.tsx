@@ -1,16 +1,25 @@
 "use client";
 
 import { useState } from "react";
+import { productBySlug } from "@/demo/data";
 import { availableOf, demo, priceOf, useDemo } from "@/demo/store";
 import type { StoreProduct } from "@/modules/catalogo/store-types";
+import { cartSnap } from "@/modules/natal/cart";
 
 /** Limite por pedido para produtos reais enquanto o checkout é demonstração. */
 const MAX_QTY = 20;
 
-export function AddToCart({ product }: { product: StoreProduct }) {
+export function AddToCart({
+  product,
+  label = "Adicionar ao carrinho",
+}: {
+  product: StoreProduct;
+  label?: string;
+}) {
   const demoAvailable = useDemo((s) => availableOf(s, product.slug));
   const demoPrice = useDemo((s) => priceOf(s, product.slug));
-  const available = product.isDemo
+  const inDemoList = product.isDemo && Boolean(productBySlug(product.slug));
+  const available = inDemoList
     ? demoAvailable
     : product.available
       ? MAX_QTY
@@ -61,23 +70,15 @@ export function AddToCart({ product }: { product: StoreProduct }) {
             const r = demo.addToCart(
               product.slug,
               qty,
-              product.isDemo
-                ? undefined
-                : {
-                    name: product.name,
-                    unitLabel: product.unitLabel,
-                    priceCents: product.priceCents ?? demoPrice,
-                    storage: product.storage,
-                    madeToOrder: product.madeToOrder,
-                  },
+              inDemoList ? undefined : cartSnap(product, demoPrice),
             );
             setMsg(r.message);
           }}
         >
-          Adicionar ao carrinho
+          {label}
         </button>
       </div>
-      {product.isDemo && available < 99 && (
+      {inDemoList && available < 99 && (
         <p className="text-ink-600 text-xs">{available} disponível(is) agora</p>
       )}
       {msg && (

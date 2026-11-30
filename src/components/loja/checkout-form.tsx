@@ -7,6 +7,7 @@ import { DELIVERY_ZONES } from "@/demo/data";
 import { nextDeliveryDates } from "@/demo/logic";
 import { cartLines, demo, useDemo } from "@/demo/store";
 import { formatCents } from "@/lib/money";
+import { natalCombo } from "@/modules/natal/combo";
 
 export function CheckoutForm() {
   const router = useRouter();
@@ -26,8 +27,11 @@ export function CheckoutForm() {
     [zone, blocked],
   );
   const subtotal = lines.reduce((t, l) => t + l.priceCents * l.quantity, 0);
-  const discount = usePoints && points >= 250 ? Math.round(subtotal * 0.1) : 0;
+  const club = usePoints && points >= 250 ? Math.round(subtotal * 0.1) : 0;
+  const combo = natalCombo(lines);
+  const discount = club + combo.discountCents;
   const total = subtotal + zone.feeCents - discount;
+  const pending = lines.some((l) => l.pricePending);
 
   if (lines.length === 0) {
     return (
@@ -176,7 +180,11 @@ export function CheckoutForm() {
               <span>
                 {l.quantity}× {l.name}
               </span>
-              <span>{formatCents(l.priceCents * l.quantity)}</span>
+              <span>
+                {l.pricePending
+                  ? "A confirmar"
+                  : formatCents(l.priceCents * l.quantity)}
+              </span>
             </li>
           ))}
         </ul>
@@ -186,16 +194,28 @@ export function CheckoutForm() {
             {zone.feeCents === 0 ? "Grátis" : formatCents(zone.feeCents)}
           </span>
         </div>
-        {discount > 0 && (
+        {club > 0 && (
           <div className="text-leaf-700 flex justify-between">
             <span>Clube</span>
-            <span>– {formatCents(discount)}</span>
+            <span>– {formatCents(club)}</span>
+          </div>
+        )}
+        {combo.discountCents > 0 && (
+          <div className="text-leaf-700 flex justify-between">
+            <span>Monte seu combo (5%)</span>
+            <span>– {formatCents(combo.discountCents)}</span>
           </div>
         )}
         <div className="flex justify-between text-base font-medium">
           <span>Total</span>
           <span>{formatCents(total)}</span>
         </div>
+        {pending && (
+          <p className="bg-sand-200 text-ink-600 rounded-(--radius-control) p-3 text-xs">
+            Alguns itens ainda estão com o preço a definir. O total final é
+            confirmado com você antes da entrega.
+          </p>
+        )}
         {error && (
           <p role="alert" className="text-danger-600">
             {error}

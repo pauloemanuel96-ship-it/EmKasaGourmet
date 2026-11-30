@@ -3,6 +3,13 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/loja/add-to-cart";
+import { NatalPairing } from "@/components/loja/natal/natal-pairing";
+import {
+  NATAL_ORDER_DEADLINE_LABEL,
+  natalItem,
+  natalPairings,
+} from "@/modules/natal/menu";
+import { NATAL_PRODUCTS } from "@/modules/natal/catalog";
 import { AllergenBlock } from "@/components/loja/allergen-block";
 import { DemoPrice } from "@/components/loja/demo-price";
 import { HouseholdFitCard } from "@/components/loja/household-fit";
@@ -53,6 +60,10 @@ export default async function ProdutoPage({
     ? RECIPES.filter((r) => r.products.includes(p.slug))
     : [];
   const quote = p.quoteOnly || p.channel === "encomendas";
+  const natal = natalItem(p.slug);
+  const pairings = natalPairings(p.slug)
+    .map((i) => NATAL_PRODUCTS.find((n) => n.slug === i.slug))
+    .filter((n) => n !== undefined);
   const wa = whatsappLink(
     catalog.whatsapp,
     p.comingSoon
@@ -72,17 +83,23 @@ export default async function ProdutoPage({
       )}
       <nav aria-label="Trilha" className="text-ink-600 mb-6 text-sm">
         <Link
-          href={quote ? "/encomendas" : "/loja"}
+          href={natal ? "/natal" : quote ? "/encomendas" : "/loja"}
           className="hover:underline"
         >
-          {quote ? "Encomendas" : "Loja"}
+          {natal ? "Natal" : quote ? "Encomendas" : "Loja"}
         </Link>{" "}
         /{" "}
         <Link
-          href={quote ? "/encomendas" : `/loja?secao=${p.sectionSlug}`}
+          href={
+            natal
+              ? "/natal#cardapio"
+              : quote
+                ? "/encomendas"
+                : `/loja?secao=${p.sectionSlug}`
+          }
           className="hover:underline"
         >
-          {p.sectionName}
+          {natal ? p.categoryName : p.sectionName}
         </Link>{" "}
         / {p.name}
       </nav>
@@ -135,7 +152,9 @@ export default async function ProdutoPage({
               <p className="text-terracotta-500 text-2xl font-medium">
                 {p.priceCents !== null
                   ? `${p.quoteOnly ? "A partir de " : ""}${formatCents(p.priceCents)}`
-                  : "Sob orçamento"}
+                  : p.quoteOnly
+                    ? "Sob orçamento"
+                    : "Preço a definir"}
               </p>
             )}
           </div>
@@ -161,34 +180,52 @@ export default async function ProdutoPage({
               ))}
             </ul>
           )}
-          {quote ? (
-            wa ? (
-              <a
-                href={wa}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-forest-900 text-cream-50 hover:bg-forest-700 flex min-h-11 items-center justify-center rounded-(--radius-control) px-5 font-medium"
-              >
-                Pedir orçamento pelo WhatsApp
-              </a>
-            ) : (
-              <p className="bg-sand-200 text-ink-600 rounded-(--radius-control) p-4 text-sm">
-                Pedidos de orçamento abrem em breve.
-              </p>
-            )
-          ) : p.comingSoon ? (
-            wa ? (
-              <a
-                href={wa}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border-forest-900 text-forest-900 hover:bg-sand-200 flex min-h-11 items-center justify-center rounded-(--radius-control) border px-5 font-medium"
-              >
-                Quero ser avisado pelo WhatsApp
-              </a>
-            ) : null
-          ) : (
-            <AddToCart product={p} />
+          {natal?.includes && (
+            <div className="bg-paper rounded-(--radius-media) p-5">
+              <p className="font-medium">O que vem no combo</p>
+              <ul className="text-ink-900 mt-2 grid gap-1.5 text-sm">
+                {natal.includes.map((x) => (
+                  <li key={x} className="flex gap-2">
+                    <span aria-hidden="true" className="text-terracotta-500">
+                      ✦
+                    </span>
+                    {x}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {natal && (
+            <p className="text-ink-600 text-sm">
+              Encomendas de Natal até {NATAL_ORDER_DEADLINE_LABEL}. Imagem
+              ilustrativa.
+            </p>
+          )}
+          <AddToCart product={p} />
+          {(p.comingSoon || p.priceCents === null) && (
+            <p className="text-ink-600 -mt-2 text-xs">
+              Preço a definir: o item fica no seu pedido e o valor é confirmado
+              com você antes da entrega.
+            </p>
+          )}
+          {(quote || p.comingSoon) && wa && (
+            <a
+              href={wa}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border-forest-900 text-forest-900 hover:bg-sand-200 flex min-h-11 items-center justify-center rounded-(--radius-control) border px-5 font-medium"
+            >
+              {p.comingSoon
+                ? "Quero ser avisado pelo WhatsApp"
+                : "Prefere conversar? Fale pelo WhatsApp"}
+            </a>
+          )}
+          {natal && pairings.length > 0 && (
+            <NatalPairing
+              kind={natal.kind}
+              current={p.slug}
+              products={pairings}
+            />
           )}
           <AllergenBlock product={p} />
           <Suspense fallback={null}>
