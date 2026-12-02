@@ -89,9 +89,7 @@ export function ProductTile({
             ? formatCents(price)
             : product.quoteOnly
               ? "Sob orçamento"
-              : product.comingSoon
-                ? "Preço a definir"
-                : ""}
+              : "Preço a definir"}
           {product.isDemo && !product.comingSoon && price !== null && (
             <span className="text-ink-600 ml-1 text-xs font-normal">
               (demo)

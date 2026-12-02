@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { cacheLife, cacheTag } from "next/cache";
 import { SEED_SECTIONS, demoCatalog } from "@/demo/store-catalog";
 import { publicEnv } from "@/lib/env";
+import { withHorta } from "@/modules/horta/catalog";
 import { withNatal } from "@/modules/natal/catalog";
 import {
   buildSections,
@@ -22,7 +23,7 @@ import type { StoreCatalog } from "./store-types";
 
 export async function getStoreCatalog(): Promise<StoreCatalog> {
   "use cache";
-  return withNatal(await loadCatalog());
+  return withNatal(withHorta(await loadCatalog()));
 }
 
 async function loadCatalog(): Promise<StoreCatalog> {

@@ -99,7 +99,7 @@ describe("Árvore de categorias", () => {
           )
         ).rows,
     );
-    expect(rows).toHaveLength(19);
+    expect(rows).toHaveLength(21);
     expect(
       rows
         .filter((r) => r.depth === 0)

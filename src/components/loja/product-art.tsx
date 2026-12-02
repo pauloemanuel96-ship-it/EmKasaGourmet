@@ -29,7 +29,7 @@ export function ProductArt({
         {name}
       </span>
       <span className="absolute top-3 right-3 rounded-full bg-black/25 px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-white uppercase">
-        Foto demo
+        Foto em breve
       </span>
     </div>
   );

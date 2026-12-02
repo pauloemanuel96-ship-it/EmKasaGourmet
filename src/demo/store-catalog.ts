@@ -46,16 +46,28 @@ export const SEED_SECTIONS: StoreSection[] = [
     featured: false,
     channel: "loja",
     children: [
-      { slug: "frutas", name: "Frutas", description: null, featured: false },
       {
         slug: "legumes-e-raizes",
-        name: "Legumes e raízes",
+        name: "Raízes, tubérculos e derivados",
         description: null,
         featured: false,
       },
       {
         slug: "verduras-e-folhas",
-        name: "Verduras e folhas",
+        name: "Verduras, legumes e temperos",
+        description: null,
+        featured: false,
+      },
+      { slug: "frutas", name: "Frutas", description: null, featured: false },
+      {
+        slug: "frutas-e-produtos-especiais",
+        name: "Frutas e produtos especiais",
+        description: null,
+        featured: false,
+      },
+      {
+        slug: "graos-sementes-e-leguminosas",
+        name: "Grãos, sementes e leguminosas",
         description: null,
         featured: false,
       },
