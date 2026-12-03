@@ -250,6 +250,11 @@ export const demo = {
     return { ok: true, message: "Adicionado ao carrinho." };
   },
 
+  /** Esvazia o carrinho (depois de enviar o pedido). */
+  clearCart() {
+    load();
+    set((s) => ({ ...s, cart: [] }));
+  },
   setCartQuantity(slug: string, quantity: number) {
     load();
     const before = state.cart.find((c) => c.slug === slug)?.quantity ?? 0;

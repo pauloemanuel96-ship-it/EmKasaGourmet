@@ -1,15 +1,25 @@
 "use client";
 
+import { useState } from "react";
+
 import Link from "next/link";
 import { STORAGE_LABEL, productBySlug, type Storage } from "@/demo/data";
 import { availableOf, cartLines, demo, useDemo } from "@/demo/store";
 import { formatCents } from "@/lib/money";
+import { OrderSent, SendOrder } from "./send-order";
 import { NATAL_COMBO_MIN } from "@/modules/natal/menu";
 import { natalCombo } from "@/modules/natal/combo";
 
-export function CartView() {
+export function CartView({ whatsapp }: { whatsapp: string | null }) {
   const lines = useDemo(cartLines);
   const state = useDemo((s) => s);
+  const [sent, setSent] = useState<{ code: string; summary: string } | null>(
+    null,
+  );
+
+  if (sent) {
+    return <OrderSent {...sent} whatsapp={whatsapp} />;
+  }
 
   if (lines.length === 0) {
     return (
@@ -141,13 +151,11 @@ export function CartView() {
             <span className="text-leaf-700 ml-2 text-sm">com 5% do combo</span>
           )}
         </p>
-        <Link
-          href="/checkout"
-          className="bg-forest-900 text-cream-50 hover:bg-forest-700 min-h-11 rounded-(--radius-control) px-6 py-3 font-medium"
-        >
-          Continuar
-        </Link>
       </div>
+      <SendOrder
+        onSent={setSent}
+        cart={lines.map((l) => ({ slug: l.slug, quantity: l.quantity }))}
+      />
     </div>
   );
 }

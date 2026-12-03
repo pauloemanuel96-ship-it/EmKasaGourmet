@@ -63,6 +63,8 @@
 - 🔴 Pratos das ceias e avulsos (entradas, principais, sobremesas): cadastrar no painel em Encomendas e marcar a campanha "Natal". Sem isso a página mostra "Cardápio chegando".
 - 🔴 WhatsApp oficial: sem o número, o botão de encomenda aparece como "Encomendas abrem em breve".
 - 🟠 Prazo final de encomenda e formas de retirada ou entrega do Natal.
+- 🔴 WhatsApp oficial para receber os pedidos (D-059): cadastrar em Painel → Configurações → whatsapp_number (com DDI e DDD, ex.: 5579999999999). Sem ele, o pedido chega só no painel e o botão do WhatsApp não aparece.
+- 🟠 Pagamento online (D-059, etapa 2): conta Mercado Pago no CNPJ da Emkasa.
 - 🔴 Horta e Naturais (D-056): preço, medida de venda (kg, maço, unidade, dúzia) e foto dos 32 itens. Dizer também se são orgânicos certificados e de qual produtor.
 - 🟠 BOX Orgânico: definir o que vem em cada BOX a partir dos 32 itens (o montador do BOX ainda usa itens de demonstração).
 - 🔴 Fotos de Natal (D-055): combos de tilápia e de bacalhau (cota de imagens do Canva acabou), Farofa Natalina, pudim e pavê. As 4 fotos de combo geradas no Canva (frango, strogonoff, medalhão, vegetariano) precisam ser baixadas pelo Paulo e salvas na pasta do projeto para entrarem no site.
