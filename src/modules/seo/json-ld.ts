@@ -1,4 +1,4 @@
-import { siteUrl } from "@/lib/site";
+import { SOCIAL, siteUrl } from "@/lib/site";
 import type { StoreProduct } from "@/modules/catalogo/store-types";
 
 /**
@@ -22,6 +22,7 @@ export function organizationLd() {
     logo: `${url}/icons/icon-512.png`,
     slogan: "Alimentar é uma forma de cuidar.",
     foundingDate: "2016",
+    sameAs: [SOCIAL.instagram],
   };
 }
 

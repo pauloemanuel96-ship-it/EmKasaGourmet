@@ -8,3 +8,9 @@ export function siteUrl(): string {
     (vercel ? `https://${vercel}` : "http://localhost:3000");
   return url.replace(/\/+$/, "");
 }
+
+/** Perfis oficiais da Emkasa (informados pelo Paulo). */
+export const SOCIAL = {
+  instagram: "https://www.instagram.com/emkasagourmet",
+  instagramHandle: "@emkasagourmet",
+} as const;

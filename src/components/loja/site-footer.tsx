@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { CookiePreferencesLink } from "@/components/loja/cookie-consent";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { SOCIAL } from "@/lib/site";
 import { whatsappLink } from "@/modules/catalogo/store-types";
 import { getStoreCatalog } from "@/modules/catalogo/store";
 
 /**
  * Rodapé (D-058): todas as áreas do site em quatro grupos, o WhatsApp
  * oficial quando estiver cadastrado nas configurações, e a área atendida.
- * CNPJ, endereço e Instagram entram quando o Paulo informar
+ * Instagram oficial informado pelo Paulo em 02/12/2026. CNPJ e endereço entram quando o Paulo informar
  * (docs/PENDENCIAS.md): nada aqui é inventado.
  */
 const GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
@@ -67,6 +68,35 @@ export async function SiteFooter() {
               Fale com a gente no WhatsApp
             </a>
           )}
+          <a
+            href={SOCIAL.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-ink-600 hover:text-forest-900 inline-flex w-fit items-center gap-2 text-sm"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="size-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle
+                cx="17.5"
+                cy="6.5"
+                r="1"
+                fill="currentColor"
+                stroke="none"
+              />
+            </svg>
+            <span>
+              <span className="sr-only">Instagram: </span>
+              {SOCIAL.instagramHandle}
+            </span>
+          </a>
           <ThemeToggle className="-ml-3" />
         </div>
 
