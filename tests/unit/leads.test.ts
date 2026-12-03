@@ -10,7 +10,9 @@ describe("aviso de ofertas", () => {
     expect(leadPopupMode(new Date("2026-11-30T23:59:00-03:00"))).toBe(
       "black-friday",
     );
-    expect(leadPopupMode(new Date("2026-12-01T00:00:01-03:00"))).toBe("geral");
+    expect(leadPopupMode(new Date("2026-12-01T00:00:01-03:00"))).toBe("natal");
+    expect(leadPopupMode(new Date("2026-12-23T23:59:00-03:00"))).toBe("natal");
+    expect(leadPopupMode(new Date("2026-12-24T00:00:01-03:00"))).toBe("geral");
   });
 });
 

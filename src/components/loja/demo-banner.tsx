@@ -39,8 +39,8 @@ export async function DemoBanner() {
       id: "aviso",
       text:
         source === "demo"
-          ? "Loja em demonstração: itens DEMO ou EM BREVE ainda não estão à venda e nada é cobrado"
-          : "Pagamento em teste: pedidos feitos aqui não são cobrados nem entregues",
+          ? "Como comprar: monte o carrinho e envie o pedido, a equipe confirma valores e entrega pelo WhatsApp. Nada é cobrado no site"
+          : "Como comprar: envie o pedido pelo carrinho e a equipe confirma valores e entrega pelo WhatsApp",
     },
   );
   return <AnnouncementTicker items={items} />;

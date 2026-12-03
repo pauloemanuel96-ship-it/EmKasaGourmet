@@ -35,7 +35,7 @@ export function ChefRequestForm() {
     return (
       <div
         role="status"
-        className="flex flex-col items-start gap-3 rounded-(--radius-media) bg-[#faf3e6] p-8 text-[#1a120c]"
+        className="force-light flex flex-col items-start gap-3 rounded-(--radius-media) bg-[#faf3e6] p-8 text-[#1a120c]"
       >
         <p className="text-xs font-semibold tracking-widest text-[#8a5a12] uppercase">
           Pedido enviado
@@ -88,7 +88,7 @@ export function ChefRequestForm() {
     <form
       action={action}
       noValidate
-      className="grid gap-5 rounded-(--radius-media) bg-[#faf3e6] p-6 text-[#1a120c] sm:grid-cols-2 sm:p-8"
+      className="force-light grid gap-5 rounded-(--radius-media) bg-[#faf3e6] p-6 text-[#1a120c] sm:grid-cols-2 sm:p-8"
     >
       <fieldset className="sm:col-span-2">
         <legend className="text-ink-900 mb-2 text-sm font-medium">

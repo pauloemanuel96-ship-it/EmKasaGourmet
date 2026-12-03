@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { CookiePreferencesLink } from "@/components/loja/cookie-consent";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SOCIAL } from "@/lib/site";
@@ -40,9 +41,25 @@ const GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
   },
 ];
 
-export async function SiteFooter() {
+/** O número oficial vem das configurações: fica num bloco próprio para não
+ * travar a página enquanto carrega (Cache Components exige o Suspense). */
+async function FooterWhatsapp() {
   const { whatsapp } = await getStoreCatalog();
   const wa = whatsappLink(whatsapp, "Olá! Vim pelo site da Emkasa.");
+  if (!wa) return null;
+  return (
+    <a
+      href={wa}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="bg-forest-900 text-cream-50 hover:bg-forest-700 mt-1 inline-flex min-h-11 w-fit items-center gap-2 rounded-full px-5 text-sm font-medium"
+    >
+      Fale com a gente no WhatsApp
+    </a>
+  );
+}
+
+export function SiteFooter() {
   const year = 2026;
 
   return (
@@ -58,16 +75,9 @@ export async function SiteFooter() {
             <span aria-hidden="true" className="fit-dot" />
             Atendemos Aracaju, SE
           </p>
-          {wa && (
-            <a
-              href={wa}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-forest-900 text-cream-50 hover:bg-forest-700 mt-1 inline-flex min-h-11 w-fit items-center gap-2 rounded-full px-5 text-sm font-medium"
-            >
-              Fale com a gente no WhatsApp
-            </a>
-          )}
+          <Suspense fallback={null}>
+            <FooterWhatsapp />
+          </Suspense>
           <a
             href={SOCIAL.instagram}
             target="_blank"

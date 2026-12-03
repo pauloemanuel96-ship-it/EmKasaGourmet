@@ -2,10 +2,6 @@ import { VideoBackdrop } from "@/components/loja/video-backdrop";
 import { ShareButton } from "@/components/loja/share-button";
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  NatalStage,
-  type GiftReveal,
-} from "@/components/loja/natal/natal-stage";
 import { NatalMenu } from "@/components/loja/natal/natal-menu";
 import { getStoreCatalog } from "@/modules/catalogo/store";
 import { whatsappLink } from "@/modules/catalogo/store-types";
@@ -18,6 +14,21 @@ export const metadata: Metadata = {
   title: "Natal Emkasa",
   description:
     "Combos de Natal para 6 pessoas e pratos avulsos sob encomenda, preparados pela cozinha da Chef Angela. Monte seu combo e ganhe 5%.",
+  // Prévia ao compartilhar no WhatsApp e no Instagram: a mesa de Natal.
+  openGraph: {
+    title: "Natal Emkasa · combos para 6 pessoas e monte o seu com 5%",
+    description:
+      "Ceia de Natal sob encomenda em Aracaju, pela cozinha da Chef Angela. Encomendas até 23 de dezembro.",
+    images: [
+      {
+        url: "/fotos/og-natal.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Mesa de Natal com peru, acompanhamentos e bolo",
+      },
+    ],
+  },
+  twitter: { card: "summary_large_image", images: ["/fotos/og-natal.jpg"] },
 };
 
 const GOLD = "#f3dfa2";
@@ -40,39 +51,32 @@ export default async function NatalPage() {
         {label}
       </a>
     ) : (
-      <span className="inline-flex min-h-11 items-center rounded-full border border-[#f3dfa2]/50 px-5 text-sm text-[#f3dfa2]">
-        Encomendas abrem em breve
-      </span>
+      <a
+        href="#cardapio"
+        className="inline-flex min-h-11 items-center rounded-full px-6 font-semibold text-[#3d1216] active:scale-[0.97]"
+        style={{ background: GOLD }}
+      >
+        Montar minha ceia
+      </a>
     );
 
-  // Cada presente da árvore revela uma parte de verdade do Natal.
-  const gifts: GiftReveal[] = [
+  // Destaques do Natal (no lugar da árvore 3D, retirada a pedido do Paulo).
+  const highlights = [
     {
-      title: "Combos para 6 pessoas",
+      eyebrow: "Combos para 6 pessoas",
+      title: "A partir de R$ 450",
       text: "Prato principal e três acompanhamentos, prontos para a mesa.",
-      href: "#cardapio",
-      cta: "Ver os combos",
     },
     {
-      title: "Monte seu combo",
-      text: `Leve ${NATAL_COMBO_MIN} pratos individuais diferentes e ganhe 5% de desconto.`,
-      href: "#cardapio",
-      cta: "Escolher os pratos",
+      eyebrow: "Monte seu combo",
+      title: "5% de desconto",
+      text: `Leve ${NATAL_COMBO_MIN} pratos avulsos diferentes e o desconto entra sozinho no carrinho.`,
     },
-    wa
-      ? {
-          title: "Sua encomenda",
-          text: `Encomendas até ${NATAL_ORDER_DEADLINE_LABEL}. Fale com a gente e monte a mesa do seu Natal.`,
-          href: wa,
-          cta: "Falar pelo WhatsApp",
-          external: true,
-        }
-      : {
-          title: "Cardápio completo",
-          text: "Mais opções chegando. Deixe seu contato e receba primeiro.",
-          href: "#cardapio-completo",
-          cta: "Quero receber",
-        },
+    {
+      eyebrow: "Prazo",
+      title: `Até ${NATAL_ORDER_DEADLINE_LABEL}`,
+      text: "Envie o pedido pelo carrinho e a equipe confirma a entrega com você.",
+    },
   ];
 
   return (
@@ -135,22 +139,28 @@ export default async function NatalPage() {
         </p>
       </section>
 
-      {/* A árvore 3D desce para logo abaixo da abertura */}
-      <NatalStage gifts={gifts}>
-        <p
-          className="text-xs font-semibold tracking-widest uppercase"
-          style={{ color: GOLD }}
-        >
-          A árvore Emkasa
-        </p>
-        <h2 className="text-3xl text-[#faf6ee] sm:text-5xl">
-          Abra os presentes.
-        </h2>
-        <p className="text-base text-[#faf6ee]/85 sm:text-lg">
-          Cada presente da árvore revela uma parte do seu Natal: os combos, o
-          desconto de montar o seu e a sua encomenda.
-        </p>
-      </NatalStage>
+      {/* Destaques do Natal */}
+      <section
+        aria-label="Destaques do Natal"
+        className="mx-auto grid max-w-6xl gap-4 px-4 pt-12 sm:grid-cols-3 sm:px-6"
+      >
+        {highlights.map((h) => (
+          <a
+            key={h.eyebrow}
+            href="#cardapio"
+            className="group rounded-(--radius-media) border border-[#f3dfa2]/25 bg-[#f3dfa2]/[0.05] p-6 transition-colors hover:border-[#f3dfa2]/60"
+          >
+            <p
+              className="text-xs font-semibold tracking-widest uppercase"
+              style={{ color: GOLD }}
+            >
+              {h.eyebrow}
+            </p>
+            <p className="mt-2 font-serif text-3xl text-[#faf6ee]">{h.title}</p>
+            <p className="mt-2 text-sm text-[#faf6ee]/75">{h.text}</p>
+          </a>
+        ))}
+      </section>
 
       <NatalMenu />
 
@@ -202,7 +212,7 @@ export default async function NatalPage() {
             Fale com a gente e monte a mesa do seu Natal.
           </p>
           <div className="flex flex-wrap gap-3">
-            {order("Pedir orçamento pelo WhatsApp")}
+            {order("Falar com a Emkasa no WhatsApp")}
             <Link
               href="/carrinho"
               className="inline-flex min-h-11 items-center rounded-full border border-[#f3dfa2]/60 px-6 font-medium text-[#f3dfa2]"

@@ -56,6 +56,24 @@
     --color-warning-600: #f5ab66;
   }
 
+  /* Cartões sempre claros (como o formulário do Chef Emkasa): no modo
+     escuro voltam aos tokens claros, para o texto não sumir no fundo creme. */
+  [data-theme="dark"] .force-light {
+    color-scheme: light;
+    --color-forest-900: #1f3a2b;
+    --color-forest-700: #2f5640;
+    --color-leaf-700: #4f6b3a;
+    --color-leaf-500: #739251;
+    --color-cream-50: #faf6ee;
+    --color-paper: #ffffff;
+    --color-sand-200: #eadfcb;
+    --color-terracotta-500: #b8613d;
+    --color-ink-900: #1c1b18;
+    --color-ink-600: #5a5650;
+    --color-danger-600: #b42318;
+    --color-warning-600: #b54708;
+  }
+
   html {
     background-color: var(--color-cream-50);
     color: var(--color-ink-900);
