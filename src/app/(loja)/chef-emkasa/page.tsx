@@ -159,6 +159,7 @@ export default function ChefEmkasaPage() {
               alt={SITE_PHOTOS.chefAngela.alt}
               fill
               sizes="(min-width: 768px) 24rem, 90vw"
+              quality={90}
               className="object-cover"
             />
           </div>

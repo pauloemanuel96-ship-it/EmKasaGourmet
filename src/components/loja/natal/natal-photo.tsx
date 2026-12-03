@@ -24,6 +24,7 @@ export function NatalPhoto({
         fill
         priority={priority}
         sizes={sizes}
+        quality={90}
         className={`object-cover ${className}`}
       />
     );
@@ -31,7 +32,7 @@ export function NatalPhoto({
   return (
     <div
       role="img"
-      aria-label={`${name}: foto em breve`}
+      aria-label={name}
       className="absolute inset-0 grid place-items-center"
       style={{
         background:
@@ -47,9 +48,6 @@ export function NatalPhoto({
         >
           <path d="M12 0c.9 6.6 4.5 10.2 12 12-7.5 1.8-11.1 5.4-12 12-.9-6.6-4.5-10.2-12-12C7.5 10.2 11.1 6.6 12 0z" />
         </svg>
-        <span className="text-[11px] font-semibold tracking-widest text-[#f3dfa2]/80 uppercase">
-          Foto em breve
-        </span>
       </div>
     </div>
   );

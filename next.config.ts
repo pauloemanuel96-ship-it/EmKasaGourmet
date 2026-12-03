@@ -32,6 +32,8 @@ const supabaseHost = (() => {
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
+    // 90 para fotos de produto e capas (D-057): 75, o padrão, borrava as fotos.
+    qualities: [75, 90],
     remotePatterns: supabaseHost
       ? [
           {

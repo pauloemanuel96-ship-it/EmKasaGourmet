@@ -33,6 +33,7 @@ export function ProductImage({
         alt={product.cover.alt}
         fill
         sizes={sizes}
+        quality={90}
         priority={priority}
         className="object-cover"
       />

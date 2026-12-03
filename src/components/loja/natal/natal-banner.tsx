@@ -148,6 +148,7 @@ export function NatalBanner() {
           alt="Mesa de Natal com peru assado, figos, minissanduíches e bolo"
           fill
           sizes="(min-width: 1152px) 1104px, 100vw"
+          quality={90}
           className="natal-kenburns -z-20 object-cover object-[28%_center] md:object-center"
         />
         <span

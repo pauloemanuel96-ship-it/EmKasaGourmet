@@ -76,7 +76,7 @@ export default async function NatalPage() {
   ];
 
   return (
-    <main className="bg-[#08130d] text-[#faf6ee]">
+    <main className="-mb-16 bg-[#08130d] text-[#faf6ee]">
       {/* Abertura em vídeo (D-053): a mesa de Natal em movimento lento */}
       <section
         aria-label="Natal Emkasa"
