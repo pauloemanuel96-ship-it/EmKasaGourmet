@@ -3,12 +3,17 @@ import { Suspense } from "react";
 import { CartView } from "@/components/loja/cart-view";
 import { getStoreCatalog } from "@/modules/catalogo/store";
 
-export const metadata: Metadata = { title: "Carrinho" };
+export const metadata: Metadata = { title: "Minha lista de interesses" };
 
 export default function CarrinhoPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 pt-10 sm:px-6">
-      <h1 className="text-4xl">Carrinho</h1>
+      <h1 className="text-4xl">Minha lista de interesses</h1>
+      <p className="text-ink-600 mt-2">
+        Junte aqui o que te interessa e envie a solicitação para a nossa equipe.
+        A gente confirma valores, data e entrega com você pelo WhatsApp. Nada é
+        cobrado no site.
+      </p>
       <Suspense fallback={<CartView whatsapp={null} />}>
         <CartWithContact />
       </Suspense>

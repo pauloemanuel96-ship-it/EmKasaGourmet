@@ -11,7 +11,7 @@ const MAX_QTY = 20;
 
 export function AddToCart({
   product,
-  label = "Adicionar ao carrinho",
+  label = "Adicionar à minha lista",
 }: {
   product: StoreProduct;
   label?: string;

@@ -72,9 +72,11 @@ export function SiteHeader() {
           </Link>
           <Link
             href="/carrinho"
-            className="bg-forest-900 text-cream-50 hover:bg-forest-700 flex min-h-11 items-center gap-2 rounded-(--radius-control) px-3 text-sm font-medium sm:px-4"
+            aria-label={`Minha lista de interesses, ${count} itens`}
+            className="bg-forest-900 text-cream-50 hover:bg-forest-700 flex min-h-11 items-center gap-2 rounded-(--radius-control) px-3 text-sm font-medium whitespace-nowrap sm:px-4"
           >
-            Carrinho
+            <span className="hidden sm:inline">Minha lista</span>
+            <span className="sm:hidden">Lista</span>
             <span
               aria-label={`${count} itens`}
               className="bg-cream-50 text-forest-900 min-w-6 rounded-full px-1.5 text-center text-xs"

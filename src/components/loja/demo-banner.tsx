@@ -39,8 +39,8 @@ export async function DemoBanner() {
       id: "aviso",
       text:
         source === "demo"
-          ? "Como comprar: monte o carrinho e envie o pedido, a equipe confirma valores e entrega pelo WhatsApp. Nada é cobrado no site"
-          : "Como comprar: envie o pedido pelo carrinho e a equipe confirma valores e entrega pelo WhatsApp",
+          ? "Como pedir: adicione os itens à sua lista de interesses e envie a solicitação, a equipe confirma valores e entrega pelo WhatsApp. Nada é cobrado no site"
+          : "Como pedir: adicione os itens à sua lista de interesses e envie a solicitação, a equipe confirma pelo WhatsApp",
     },
   );
   return <AnnouncementTicker items={items} />;

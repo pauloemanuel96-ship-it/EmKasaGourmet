@@ -3,6 +3,7 @@ import type {
   StoreProduct,
 } from "@/modules/catalogo/store-types";
 import type { StorageKind } from "@/modules/catalogo/types";
+import { HORTA_PHOTOS, unsplash } from "@/lib/stock-photos";
 
 /**
  * Horta e Naturais / BOX Orgânico (D-056): itens informados pelo Paulo em
@@ -98,8 +99,10 @@ const slugify = (name: string) =>
 export const HORTA_PRODUCTS: StoreProduct[] = ITEMS.map(
   ([name, category, storage = "ambiente"]) => {
     const cat = HORTA_CATEGORIES.find((c) => c.slug === category)!;
+    const key = slugify(name);
+    const photo = HORTA_PHOTOS[key];
     return {
-      slug: `horta-${slugify(name)}`,
+      slug: `horta-${key}`,
       name,
       short: null,
       description: null,
@@ -128,7 +131,9 @@ export const HORTA_PRODUCTS: StoreProduct[] = ITEMS.map(
       madeToOrder: false,
       available: true,
       inSeason: false,
-      cover: null,
+      cover: photo
+        ? { url: unsplash(photo), alt: `${name} (imagem ilustrativa)` }
+        : null,
       gallery: [],
       tone: cat.tone,
       isDemo: false,

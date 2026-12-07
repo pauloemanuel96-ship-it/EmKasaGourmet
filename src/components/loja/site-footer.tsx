@@ -20,7 +20,7 @@ const GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: "/natal", label: "Natal" },
       { href: "/encomendas", label: "Encomendas" },
       { href: "/box", label: "BOX e assinatura" },
-      { href: "/carrinho", label: "Carrinho" },
+      { href: "/carrinho", label: "Minha lista" },
     ],
   },
   {

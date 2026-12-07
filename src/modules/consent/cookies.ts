@@ -26,7 +26,7 @@ export const CONSENT_GROUPS = [
   {
     key: "necessary",
     title: "Necessários",
-    text: "Mantêm o login, o carrinho, o tema e esta própria escolha. Sem eles a loja não funciona, por isso ficam sempre ligados.",
+    text: "Mantêm o login, a sua lista de interesses, o tema e esta própria escolha. Sem eles a loja não funciona, por isso ficam sempre ligados.",
   },
   {
     key: "measurement",

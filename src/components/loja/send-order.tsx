@@ -46,11 +46,11 @@ export function SendOrder({
           onClick={() => setOpen(true)}
           className="bg-forest-900 text-cream-50 hover:bg-forest-700 min-h-12 rounded-full px-7 font-semibold"
         >
-          Enviar pedido para a Emkasa
+          Enviar solicitação para a equipe
         </button>
         <p className="text-ink-600 text-xs sm:text-right">
-          Sem pagamento agora. A equipe confirma valores, data e entrega com
-          você.
+          Sem pagamento no site. A equipe confirma valores, data e entrega com
+          você pelo WhatsApp.
         </p>
       </div>
     );
@@ -67,9 +67,9 @@ export function SendOrder({
       className="bg-paper border-sand-200 flex flex-col gap-4 rounded-(--radius-media) border p-5 sm:p-6"
     >
       <div>
-        <h2 className="text-2xl">Enviar pedido</h2>
+        <h2 className="text-2xl">Enviar solicitação</h2>
         <p className="text-ink-600 text-sm">
-          Seu pedido chega direto para a equipe. Ninguém cobra nada agora: a
+          Sua lista chega direto para a nossa equipe. Nada é cobrado agora: a
           gente confirma tudo com você pelo WhatsApp.
         </p>
       </div>
@@ -225,7 +225,7 @@ export function SendOrder({
           disabled={pending}
           className="bg-forest-900 text-cream-50 hover:bg-forest-700 min-h-12 flex-1 rounded-full px-7 font-semibold disabled:opacity-60 sm:flex-none"
         >
-          {pending ? "Enviando…" : "Enviar pedido"}
+          {pending ? "Enviando…" : "Enviar solicitação"}
         </button>
         <button
           type="button"
@@ -256,9 +256,9 @@ export function OrderSent({
       className="bg-paper border-sand-200 mt-8 flex flex-col items-start gap-4 rounded-(--radius-media) border p-6 sm:p-8"
     >
       <p className="text-leaf-700 text-sm font-semibold tracking-widest uppercase">
-        Pedido enviado
+        Solicitação enviada
       </p>
-      <h2 className="text-3xl">Recebemos o seu pedido {code}.</h2>
+      <h2 className="text-3xl">Recebemos a sua solicitação {code}.</h2>
       <p className="text-ink-600">
         A equipe da Emkasa já está vendo. Vamos falar com você pelo WhatsApp
         para confirmar valores, data e entrega. Nada foi cobrado.
@@ -270,7 +270,7 @@ export function OrderSent({
           rel="noopener noreferrer"
           className="bg-forest-900 text-cream-50 hover:bg-forest-700 inline-flex min-h-12 items-center rounded-full px-6 font-semibold"
         >
-          Mandar o pedido no WhatsApp também
+          Mandar a lista no WhatsApp também
         </a>
       )}
       <Link

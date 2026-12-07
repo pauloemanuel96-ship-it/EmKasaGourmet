@@ -29,8 +29,8 @@ export const sendOrderSchema = z
   .object({
     items: z
       .array(cartItem)
-      .min(1, "O carrinho está vazio.")
-      .max(60, "Muitos itens no carrinho."),
+      .min(1, "Sua lista está vazia.")
+      .max(60, "Muitos itens na lista."),
     name: z.string().trim().min(2, "Informe seu nome.").max(80),
     phone: z
       .string()

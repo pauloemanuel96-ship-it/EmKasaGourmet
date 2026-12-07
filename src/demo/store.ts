@@ -247,7 +247,7 @@ export const demo = {
       return { ...s, cart };
     });
     track("add_to_cart", { product_slug: slug, quantity });
-    return { ok: true, message: "Adicionado ao carrinho." };
+    return { ok: true, message: "Adicionado à sua lista." };
   },
 
   /** Esvazia o carrinho (depois de enviar o pedido). */
@@ -295,7 +295,7 @@ export const demo = {
     load();
     const lines = cartLines(state);
     if (lines.length === 0)
-      return { ok: false, message: "Seu carrinho está vazio." };
+      return { ok: false, message: "Sua lista está vazia." };
     for (const l of lines) {
       if (l.quantity > availableOf(state, l.slug)) {
         return {

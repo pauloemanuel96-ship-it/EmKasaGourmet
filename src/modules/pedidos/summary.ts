@@ -89,7 +89,7 @@ export function whatsappSummary(o: {
   notes: string | null;
 }): string {
   const lines = [
-    `Olá! Acabei de enviar o pedido ${o.code} pelo site da Emkasa.`,
+    `Olá! Acabei de enviar a solicitação ${o.code} pela lista de interesses do site da Emkasa.`,
     "",
     ...o.items.map(
       (i) =>

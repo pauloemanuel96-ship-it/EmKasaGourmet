@@ -35,14 +35,14 @@ export function NatalAdd({
           setTimeout(() => setFlash(false), 1400);
         }
       }}
-      aria-label={`Adicionar ${product.name} ao carrinho`}
+      aria-label={`Adicionar ${product.name} à minha lista`}
       className={`inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-medium whitespace-nowrap transition-colors active:scale-[0.97] ${base} ${className}`}
     >
       {flash
         ? "Adicionado ✓"
         : inCart > 0
-          ? `${inCart} no carrinho +`
-          : "Adicionar +"}
+          ? `${inCart} na lista +`
+          : "Adicionar à lista"}
     </button>
   );
 }

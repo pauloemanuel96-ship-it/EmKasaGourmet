@@ -1,3 +1,5 @@
+import { NATAL_STOCK, unsplash } from "@/lib/stock-photos";
+
 /**
  * Cardápio de Natal (D-054, D-055). Lista fixa em código enquanto o
  * cardápio não vai para o painel. Preços informados pelo Paulo em 30/11/2026;
@@ -49,6 +51,7 @@ export const NATAL_COMBO_MIN = 3;
 export const NATAL_COMBO_RATE = 0.05;
 
 const foto = (file: string) => `/fotos/natal/${file}.webp`;
+const stock = (k: keyof typeof NATAL_STOCK) => unsplash(NATAL_STOCK[k]);
 const COMBO_TEXT =
   "Combo completo para 6 pessoas: o prato principal e três acompanhamentos, prontos para a mesa.";
 const SERVES_6 = "Serve 6 pessoas";
@@ -70,7 +73,7 @@ export const NATAL_ITEMS: NatalItem[] = [
     ],
     size: SERVES_6,
     priceCents: 54000,
-    photo: null,
+    photo: stock("frango"),
     alt: "Frango assado com ervas, arroz à grega, batatas douradas e farofa natalina",
     pairsWith: ["natal-pudim", "natal-pave", "natal-salada-grao-de-bico"],
   },
@@ -88,7 +91,7 @@ export const NATAL_ITEMS: NatalItem[] = [
     ],
     size: SERVES_6,
     priceCents: 45000,
-    photo: null,
+    photo: stock("strogonoff"),
     alt: "Strogonoff de frango com arroz branco, batata palha e salada tropical",
     pairsWith: ["natal-pave", "natal-pudim", "natal-farofa-natalina"],
   },
@@ -106,7 +109,7 @@ export const NATAL_ITEMS: NatalItem[] = [
     ],
     size: SERVES_6,
     priceCents: 69000,
-    photo: null,
+    photo: stock("medalhao"),
     alt: "Medalhões ao molho madeira com purê de batatas, arroz com brócolis e legumes",
     pairsWith: ["natal-pave", "natal-farofa-natalina", "natal-pudim"],
   },
@@ -124,7 +127,7 @@ export const NATAL_ITEMS: NatalItem[] = [
     ],
     size: SERVES_6,
     priceCents: 48000,
-    photo: null,
+    photo: stock("vegetariano"),
     alt: "Legumes recheados com arroz com castanhas, purê de macaxeira e farofa de legumes",
     pairsWith: [
       "natal-farofa-nutritiva",
@@ -146,7 +149,7 @@ export const NATAL_ITEMS: NatalItem[] = [
     ],
     size: SERVES_6,
     priceCents: 58500,
-    photo: null,
+    photo: stock("tilapia"),
     alt: "Filé de tilápia ao forno com arroz com legumes, purê de macaxeira e legumes",
     pairsWith: [
       "natal-salada-grao-de-bico",
@@ -168,7 +171,7 @@ export const NATAL_ITEMS: NatalItem[] = [
     ],
     size: SERVES_6,
     priceCents: 84000,
-    photo: null,
+    photo: stock("bacalhau"),
     alt: "Bacalhau ao forno com batatas ao azeite, arroz com brócolis e legumes assados",
     pairsWith: ["natal-bolinho-de-bacalhau", "natal-pudim", "natal-pave"],
   },
@@ -320,7 +323,7 @@ export const NATAL_ITEMS: NatalItem[] = [
       "Farofa especial com ingredientes selecionados e toque natalino.",
     size: TRAVESSA_6,
     priceCents: 8500,
-    photo: null,
+    photo: "/fotos/farofa-nutritiva-de-soja.webp",
     alt: "Travessa de farofa natalina",
     pairsWith: ["natal-peru-recheado", "natal-arroz-natalino", "natal-pudim"],
   },
@@ -346,7 +349,7 @@ export const NATAL_ITEMS: NatalItem[] = [
     course: "sobremesas",
     description: "O clássico pudim de leite condensado para fechar a ceia.",
     priceCents: null,
-    photo: null,
+    photo: stock("pudim"),
     alt: "Pudim de leite condensado",
     pairsWith: ["natal-pave", "natal-peru-recheado", "natal-farofa-natalina"],
   },
@@ -357,7 +360,7 @@ export const NATAL_ITEMS: NatalItem[] = [
     course: "sobremesas",
     description: "Pavê de chocolate em camadas, servido gelado.",
     priceCents: null,
-    photo: null,
+    photo: stock("pave"),
     alt: "Pavê de chocolate",
     pairsWith: [
       "natal-pudim",

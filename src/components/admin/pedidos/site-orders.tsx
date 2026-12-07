@@ -20,10 +20,10 @@ export async function SiteOrders() {
   return (
     <section className="flex flex-col gap-6">
       <header>
-        <h1 className="text-3xl">Pedidos do site</h1>
+        <h1 className="text-3xl">Solicitações do site</h1>
         <p className="text-ink-600">
-          Pedidos enviados pelo carrinho, sem pagamento. Confirme com a pessoa
-          pelo WhatsApp e anote aqui o andamento.
+          Solicitações enviadas pela lista de interesses do site, sem pagamento.
+          Confirme com a pessoa pelo WhatsApp e anote aqui o andamento.
         </p>
       </header>
 
@@ -47,14 +47,14 @@ export async function SiteOrders() {
 
       {rows.length === 0 ? (
         <p className="text-ink-600">
-          Nenhum pedido ainda. Eles chegam pelo botão &quot;Enviar pedido para a
-          Emkasa&quot; no carrinho.
+          Nenhuma solicitação ainda. Elas chegam pelo botão &quot;Enviar
+          solicitação para a equipe&quot; da lista de interesses.
         </p>
       ) : (
         <ul className="flex flex-col gap-4">
           {rows.map((r) => {
             const wa = `https://wa.me/55${r.phone.replace(/^55/, "")}?text=${encodeURIComponent(
-              `Olá, ${r.name.split(" ")[0]}! Aqui é da Emkasa, sobre o seu pedido ${r.code}.`,
+              `Olá, ${r.name.split(" ")[0]}! Aqui é da Emkasa, sobre a sua solicitação ${r.code}.`,
             )}`;
             return (
               <li

@@ -34,15 +34,23 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     // 90 para fotos de produto e capas (D-057): 75, o padrão, borrava as fotos.
     qualities: [75, 90],
-    remotePatterns: supabaseHost
-      ? [
-          {
-            protocol: "https",
-            hostname: supabaseHost,
-            pathname: "/storage/v1/object/public/**",
-          },
-        ]
-      : [],
+    remotePatterns: [
+      // Fotos de banco para os itens sem foto própria (D-062).
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+        pathname: "/photo-**",
+      },
+      ...(supabaseHost
+        ? [
+            {
+              protocol: "https" as const,
+              hostname: supabaseHost,
+              pathname: "/storage/v1/object/public/**",
+            },
+          ]
+        : []),
+    ],
   },
   async headers() {
     return [

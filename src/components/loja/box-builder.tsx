@@ -197,7 +197,7 @@ export function BoxBuilder({ account }: { account: BoxHousehold | null }) {
             }}
             className="border-forest-900 text-forest-900 min-h-11 rounded-(--radius-control) border px-4 text-sm font-medium"
           >
-            Comprar uma vez (itens no carrinho)
+            Pedir uma vez (itens na sua lista)
           </button>
           <div className="border-sand-200 flex flex-col gap-2 border-t pt-4">
             <p className="text-sm font-medium">Assinar</p>
@@ -232,9 +232,9 @@ export function BoxBuilder({ account }: { account: BoxHousehold | null }) {
           </div>
           {done === "avulso" && (
             <p role="status" className="text-forest-700 text-sm">
-              Itens no carrinho.{" "}
+              Itens na sua lista.{" "}
               <Link href="/carrinho" className="underline">
-                Ver carrinho
+                Ver minha lista
               </Link>
             </p>
           )}

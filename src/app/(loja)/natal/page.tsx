@@ -70,12 +70,12 @@ export default async function NatalPage() {
     {
       eyebrow: "Monte seu combo",
       title: "5% de desconto",
-      text: `Leve ${NATAL_COMBO_MIN} pratos avulsos diferentes e o desconto entra sozinho no carrinho.`,
+      text: `Leve ${NATAL_COMBO_MIN} pratos avulsos diferentes e o desconto entra sozinho na sua lista.`,
     },
     {
       eyebrow: "Prazo",
       title: `Até ${NATAL_ORDER_DEADLINE_LABEL}`,
-      text: "Envie o pedido pelo carrinho e a equipe confirma a entrega com você.",
+      text: "Adicione à sua lista e envie a solicitação: a equipe confirma a entrega com você.",
     },
   ];
 
@@ -174,12 +174,12 @@ export default async function NatalPage() {
         <ol className="grid gap-6 border-y border-[#f3dfa2]/20 py-8 sm:grid-cols-3">
           {[
             [
-              "Escolha os pratos",
+              "Monte sua lista",
               "Um combo para 6 pessoas ou 3 pratos avulsos com 5% de desconto.",
             ],
             [
-              "Feche no carrinho",
-              "Itens com preço a definir entram no pedido e o valor é confirmado com você.",
+              "Envie a solicitação",
+              "Sem pagamento no site: a equipe confirma valores e entrega pelo WhatsApp.",
             ],
             [
               "Encomende até 23/12",
@@ -217,7 +217,7 @@ export default async function NatalPage() {
               href="/carrinho"
               className="inline-flex min-h-11 items-center rounded-full border border-[#f3dfa2]/60 px-6 font-medium text-[#f3dfa2]"
             >
-              Ir para o carrinho
+              Ver minha lista
             </Link>
             <Link
               href="/encomendas"

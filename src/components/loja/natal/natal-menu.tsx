@@ -104,8 +104,8 @@ function ComboMeter() {
         </p>
         <p className="text-sm text-[#faf6ee]/75">
           {combo.active
-            ? `Pronto: ${combo.count} pratos individuais no carrinho com 5% de desconto.`
-            : `Escolha ${NATAL_COMBO_MIN} pratos individuais diferentes (fora dos combos prontos) e o desconto entra sozinho no carrinho.`}
+            ? `Pronto: ${combo.count} pratos individuais na sua lista com 5% de desconto.`
+            : `Escolha ${NATAL_COMBO_MIN} pratos individuais diferentes (fora dos combos prontos) e o desconto entra sozinho na sua lista.`}
         </p>
       </div>
       <div className="flex items-center gap-3">
@@ -123,7 +123,7 @@ function ComboMeter() {
           href="/carrinho"
           className="text-sm font-medium text-[#f3dfa2] underline-offset-4 hover:underline"
         >
-          Ver carrinho
+          Ver minha lista
         </Link>
       </div>
     </div>
@@ -220,8 +220,8 @@ export function NatalMenu() {
 
       <p className="mt-6 text-xs text-[#faf6ee]/55">
         Imagens ilustrativas. Pesos aproximados. Ingredientes e alergênicos são
-        confirmados com você no pedido. Itens com preço a definir entram no
-        carrinho e o valor é confirmado antes da entrega.
+        confirmados com você no pedido. Itens com preço a definir entram na sua
+        lista e o valor é confirmado antes da entrega.
       </p>
 
       <NatalSignup />

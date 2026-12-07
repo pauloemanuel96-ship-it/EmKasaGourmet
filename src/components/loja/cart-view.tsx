@@ -24,7 +24,7 @@ export function CartView({ whatsapp }: { whatsapp: string | null }) {
   if (lines.length === 0) {
     return (
       <div className="bg-sand-200/60 mt-8 flex flex-col items-start gap-4 rounded-(--radius-media) p-8">
-        <p className="text-ink-600">Seu carrinho está vazio.</p>
+        <p className="text-ink-600">Sua lista de interesses está vazia.</p>
         <Link
           href="/loja"
           className="bg-forest-900 text-cream-50 min-h-11 rounded-(--radius-control) px-5 py-3 font-medium"

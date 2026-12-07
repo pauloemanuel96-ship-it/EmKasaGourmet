@@ -36,7 +36,7 @@ export function CheckoutForm() {
   if (lines.length === 0) {
     return (
       <p className="text-ink-600 mt-8">
-        Carrinho vazio.{" "}
+        Lista vazia.{" "}
         <Link href="/loja" className="underline">
           Voltar à loja
         </Link>

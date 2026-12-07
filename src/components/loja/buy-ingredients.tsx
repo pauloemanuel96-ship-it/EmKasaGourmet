@@ -42,7 +42,7 @@ export function BuyIngredients({ slugs }: { slugs: string[] }) {
         disabled={buyable.length === 0}
         onClick={() => {
           for (const i of buyable) demo.addToCart(i.p.slug, 1);
-          setMsg(`${buyable.length} item(ns) no carrinho.`);
+          setMsg(`${buyable.length} item(ns) na sua lista.`);
         }}
         className="bg-forest-900 text-cream-50 mt-5 min-h-11 rounded-(--radius-control) px-5 font-medium disabled:opacity-50"
       >
@@ -52,7 +52,7 @@ export function BuyIngredients({ slugs }: { slugs: string[] }) {
         <p role="status" className="text-forest-700 mt-2 text-sm">
           {msg}{" "}
           <Link href="/carrinho" className="underline">
-            Ver carrinho
+            Ver minha lista
           </Link>
         </p>
       )}

@@ -95,7 +95,7 @@ const GROUPS: { title: string; items: Entry[] }[] = [
       },
       {
         href: "/carrinho",
-        label: "Carrinho",
+        label: "Minha lista",
         text: "O que você separou para levar",
         icon: "M4 5h2l2 11h10l2-8H7M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm8 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z",
       },

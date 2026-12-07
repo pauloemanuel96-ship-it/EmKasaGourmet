@@ -204,7 +204,7 @@ export default async function ProdutoPage({
           <AddToCart product={p} />
           {(p.comingSoon || p.priceCents === null) && (
             <p className="text-ink-600 -mt-2 text-xs">
-              Preço a definir: o item fica no seu pedido e o valor é confirmado
+              Preço a definir: o item fica na sua lista e o valor é confirmado
               com você antes da entrega.
             </p>
           )}
