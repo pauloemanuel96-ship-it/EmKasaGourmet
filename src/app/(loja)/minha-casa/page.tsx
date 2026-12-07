@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AccountPanel } from "@/components/loja/conta/account-panel";
 import { MyHome } from "@/components/loja/my-home";
+import { MyMealPlans } from "@/components/loja/refeicoes/pending-meals";
 
 export const metadata: Metadata = {
   title: "Minha Casa Emkasa",
@@ -21,6 +22,9 @@ export default function MinhaCasaPage() {
         }
       >
         <AccountPanel />
+      </Suspense>
+      <Suspense fallback={null}>
+        <MyMealPlans />
       </Suspense>
       <MyHome />
     </main>

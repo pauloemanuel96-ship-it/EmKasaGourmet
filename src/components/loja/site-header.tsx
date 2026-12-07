@@ -10,6 +10,7 @@ import { SiteMenu } from "./site-menu";
 const NAV = [
   { href: "/loja", label: "Loja" },
   { href: "/box", label: "BOX" },
+  { href: "/refeicoes", label: "Refeições" },
   { href: "/chef-emkasa", label: "Chef em casa" },
 ];
 

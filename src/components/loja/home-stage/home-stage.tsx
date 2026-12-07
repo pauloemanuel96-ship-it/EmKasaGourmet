@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { FlavorMenuButton } from "../sabores/flavor-menu-button";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Photo } from "@/components/loja/photo";
 import { STAGE_INGREDIENTS } from "./ingredients";
@@ -248,10 +249,11 @@ export function SaladStage({ photo }: { photo: StagePhoto }) {
               </p>
             </>
           )}
-          <div>
+          <div className="flex flex-wrap gap-3">
+            <FlavorMenuButton kind="saladas" />
             <Link
               href="/loja"
-              className="bg-forest-900 text-cream-50 hover:bg-forest-700 inline-flex min-h-11 items-center rounded-full px-6 font-medium"
+              className="bg-forest-900 text-cream-50 hover:bg-forest-700 inline-flex min-h-12 items-center rounded-full px-6 font-medium"
             >
               Ver a loja
             </Link>

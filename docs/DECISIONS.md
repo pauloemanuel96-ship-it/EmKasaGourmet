@@ -259,3 +259,19 @@ Pedido do Paulo: tudo com foto, escolhendo as que menos parecem "foto de interne
 - O aviso de ofertas deu lugar ao aviso "Como pedir" (`HowToOrder`): três passos (monte sua lista, envie a solicitação, a equipe fala com você pelo WhatsApp e combina o pagamento), lembrete do Natal e atalhos para o Natal e a Loja. Aparece uma vez por pessoa, depois da escolha de cookies e fora das telas de pedido; reabre pela faixa do topo, pelo rodapé ("Como pedir?") e pela página da lista. O cadastro de contatos continua no "Em breve mais opções" do Natal.
 - Escola: os cursos deixaram de ser demonstração. Cada um tem "Quero me inscrever", que coloca o curso na lista de interesses; a inscrição chega para a equipe na solicitação, como "Curso: …", com "valor e datas a confirmar". Os preços fictícios saíram.
 - Os produtos da casa que estavam "Em breve" perderam o selo: são pedidos pela lista, com preço e ficha confirmados pela equipe.
+
+## D-064 — Refeições da Chef com cardápio aprovado pela cliente · **Aceita (07/12/2026)**
+
+- Preço R$ 35,00 por refeição (informado pelo Paulo), venda a partir de 10, de 5 em 5 (10, 15, 20…).
+- A cliente pede em `/refeicoes` (quantidade, gostos, restrições com autorização). Nada é cobrado no pedido.
+- A equipe monta o cardápio em `/admin/refeicoes`: grupos livres (Proteína, Carboidrato, Legumes de partida; pode criar outros), opções uma por linha e quantas opções diferentes de cada grupo a cliente escolhe a cada 10 refeições (o limite cresce com a quantidade, arredondando para cima).
+- "Enviar para a cliente aprovar" muda o status para `enviado`. A cliente vê a faixa "Cardápio pendente de aprovação" no topo do site e em Minha Casa quando está logada; a equipe também manda o link direto `/cardapio/<token>` pelo WhatsApp.
+- A cliente monta as combinações e aprova; o banco confere total, opções válidas e limites (`approve_meal_plan`). A equipe não altera a escolha aprovada.
+- Restrições: só owner/admin leem, exigem consentimento (mesmo padrão do Chef Emkasa) e nunca vão para IA nem anúncios. Segurança de alergênicos continua na ficha técnica, não na escolha.
+- Tabela `meal_plans` com RLS, auditoria e colunas que a equipe pode alterar limitadas (menu, status, anotação, preço, envio).
+
+## D-065 — Salada no pote e Blends veganos fecham no WhatsApp · **Aceita (07/12/2026)**
+
+- Só a Salada no pote (`salada-no-pote`) e os Blends veganos (`blend-*`) não vão para a lista, porque têm vários sabores. O botão é "Receber cardápio de saladas" / "Receber cardápio de blends", que abre o WhatsApp da Emkasa com a mensagem pedindo o cardápio disponível (rota `/whatsapp/saladas` ou `/whatsapp/blends`, com o número das configurações). A venda fecha no WhatsApp.
+- Todo o resto (inclusive Salada Margarita) segue normal: "Adicionar à lista" e envio da solicitação no final.
+- O botão aparece no cartão da vitrine, na página do produto e, para saladas, na seção "Salada no pote" da home.

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/loja/add-to-cart";
+import { FlavorMenuButton } from "@/components/loja/sabores/flavor-menu-button";
+import { FLAVOR_MENUS, flavorMenuOf } from "@/modules/sabores/menu-request";
 import { NatalPairing } from "@/components/loja/natal/natal-pairing";
 import {
   NATAL_ORDER_DEADLINE_LABEL,
@@ -61,6 +63,7 @@ export default async function ProdutoPage({
     : [];
   const quote = p.quoteOnly || p.channel === "encomendas";
   const natal = natalItem(p.slug);
+  const flavors = flavorMenuOf(p.slug);
   const pairings = natalPairings(p.slug)
     .map((i) => NATAL_PRODUCTS.find((n) => n.slug === i.slug))
     .filter((n) => n !== undefined);
@@ -201,14 +204,23 @@ export default async function ProdutoPage({
               ilustrativa.
             </p>
           )}
-          <AddToCart product={p} />
-          {(p.comingSoon || p.priceCents === null) && (
+          {flavors ? (
+            <div className="flex flex-col gap-2">
+              <FlavorMenuButton kind={flavors} className="w-full sm:w-fit" />
+              <p className="text-ink-600 text-xs">
+                {FLAVOR_MENUS[flavors].note}
+              </p>
+            </div>
+          ) : (
+            <AddToCart product={p} />
+          )}
+          {!flavors && (p.comingSoon || p.priceCents === null) && (
             <p className="text-ink-600 -mt-2 text-xs">
               Preço a definir: o item fica na sua lista e o valor é confirmado
               com você antes da entrega.
             </p>
           )}
-          {(quote || p.comingSoon) && wa && (
+          {!flavors && (quote || p.comingSoon) && wa && (
             <a
               href={wa}
               target="_blank"

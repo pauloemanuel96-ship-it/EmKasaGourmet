@@ -28,6 +28,7 @@ const GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
     title: "Serviços",
     links: [
       { href: "/chef-emkasa", label: "Chef em casa" },
+      { href: "/refeicoes", label: "Refeições da Chef" },
       { href: "/receitas", label: "Receitas" },
       { href: "/escola", label: "Escola" },
       { href: "/clube", label: "Clube" },

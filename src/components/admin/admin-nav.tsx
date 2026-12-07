@@ -16,6 +16,7 @@ const ITEMS: { href: string; label: string; roles: StaffRole[] }[] = [
   { href: "/admin/trafego", label: "Tráfego", roles: ["owner"] },
   { href: "/admin/hoje", label: "Hoje", roles: ALL },
   { href: "/admin/pedidos", label: "Pedidos", roles: MANAGERS },
+  { href: "/admin/refeicoes", label: "Refeições", roles: MANAGERS },
   {
     href: "/admin/produtos",
     label: "Produtos",

@@ -8,6 +8,8 @@ import type { FitSummary } from "@/modules/familia/schemas";
 import { DemoTag } from "./demo-tag";
 import { NatalAdd } from "./natal/natal-add";
 import { ProductImage } from "./product-image";
+import { FlavorMenuButton } from "./sabores/flavor-menu-button";
+import { flavorMenuOf } from "@/modules/sabores/menu-request";
 
 const FIT_BADGE = {
   ok: { text: "Serve para a casa", bg: "#3f7a34" },
@@ -102,8 +104,16 @@ export function ProductTile({
           )}
         </div>
       </Link>
-      {!soldOut && (
-        <NatalAdd product={product} tone="light" className="w-fit" />
+      {flavorMenuOf(product.slug) ? (
+        <FlavorMenuButton
+          kind={flavorMenuOf(product.slug)!}
+          size="sm"
+          className="w-fit"
+        />
+      ) : (
+        !soldOut && (
+          <NatalAdd product={product} tone="light" className="w-fit" />
+        )
       )}
     </div>
   );

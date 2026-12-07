@@ -120,3 +120,11 @@ O Paulo quer que as pessoas possam se cadastrar e entrar com a conta do Google o
 - Facebook: criar um app no Meta for Developers (pede política de privacidade publicada e, para uso público, verificação da empresa) e colar o ID e a chave no Supabase;
 - nos dois, cadastrar o endereço de retorno que o Supabase mostra.
 Com isso pronto, entram os botões "Continuar com Google" e "Continuar com Facebook" em Entrar e no cadastro. Antes do Facebook, publicar a página de política de privacidade (já está na fila).
+
+## Refeições da Chef e saladas (07/12/2026)
+
+- [ ] Definir prazo de entrega/produção depois da aprovação e como é o pagamento (PIX, sinal?) para mostrar à cliente.
+- [ ] Definir regiões e taxa de entrega das refeições.
+- [ ] Confirmar se o limite "a cada 10" deve arredondar para cima (hoje 15 refeições com 2 opções a cada 10 liberam 3).
+- [ ] Mandar o cardápio fixo de opções, se quiserem que o painel já venha preenchido.
+- [ ] Blends: confirmar que Blend Golden e Blend Vegano Tempero Verde também são da linha de blends com cardápio no WhatsApp.

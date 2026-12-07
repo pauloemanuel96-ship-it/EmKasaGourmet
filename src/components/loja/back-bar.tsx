@@ -9,6 +9,7 @@ function parentOf(path: string): string {
   if (path.startsWith("/produto/")) return "/loja";
   if (path.startsWith("/receitas/")) return "/receitas";
   if (path.startsWith("/pedido/")) return "/minha-casa";
+  if (path.startsWith("/cardapio/")) return "/minha-casa";
   const up = path.replace(/\/[^/]+\/?$/, "");
   return up || "/";
 }

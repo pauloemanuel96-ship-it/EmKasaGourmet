@@ -4,6 +4,7 @@ import { CookieConsent } from "@/components/loja/cookie-consent";
 import { DemoBanner } from "@/components/loja/demo-banner";
 import { HowToOrder } from "@/components/loja/how-to-order";
 import { BackBar } from "@/components/loja/back-bar";
+import { PendingMealsBar } from "@/components/loja/refeicoes/pending-meals";
 import { SiteFooter } from "@/components/loja/site-footer";
 import { SiteHeader } from "@/components/loja/site-header";
 import { SplashScreen } from "@/components/loja/splash-screen";
@@ -20,6 +21,9 @@ export default function LojaLayout({ children }: LayoutProps<"/">) {
         fallback={<div className="border-sand-200 h-[68px] border-b" />}
       >
         <SiteHeader />
+      </Suspense>
+      <Suspense fallback={null}>
+        <PendingMealsBar />
       </Suspense>
       <Suspense fallback={null}>
         <BackBar />
