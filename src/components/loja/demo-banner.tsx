@@ -37,6 +37,7 @@ export async function DemoBanner() {
     },
     {
       id: "aviso",
+      action: "como-pedir",
       text:
         source === "demo"
           ? "Como pedir: adicione os itens à sua lista de interesses e envie a solicitação, a equipe confirma valores e entrega pelo WhatsApp. Nada é cobrado no site"

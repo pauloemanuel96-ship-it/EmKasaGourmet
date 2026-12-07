@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { COURSES } from "@/demo/data";
-import { formatCents } from "@/lib/money";
+import { CourseSignup } from "@/components/loja/course-signup";
 
 export const metadata: Metadata = { title: "Escola" };
 
@@ -12,8 +12,9 @@ export default function EscolaPage() {
       </p>
       <h1 className="mb-3 text-4xl">Aprenda com a Chef Angela</h1>
       <p className="text-ink-600 mb-10 max-w-prose">
-        Cursos, oficinas e conteúdos gratuitos para cozinhar melhor em casa. A
-        área de alunos chega numa fase futura do projeto.
+        Cursos e oficinas para cozinhar melhor em casa. Escolha o curso, toque
+        em &quot;Quero me inscrever&quot; e envie a inscrição pela sua lista: a
+        equipe fala com você pelo WhatsApp com valores, datas e vagas.
       </p>
       <ul className="grid gap-6 md:grid-cols-3">
         {COURSES.map((c) => (
@@ -26,12 +27,10 @@ export default function EscolaPage() {
             </p>
             <h2 className="text-xl">{c.title}</h2>
             <p className="text-ink-600 flex-1 text-sm">{c.summary}</p>
-            <p className="text-terracotta-500 font-medium">
-              {c.priceCents === null ? "Gratuito" : formatCents(c.priceCents)}
+            <p className="text-terracotta-500 text-sm font-medium">
+              Valor e datas a confirmar
             </p>
-            <span className="bg-sand-200 text-ink-600 rounded-(--radius-control) px-4 py-2 text-center text-sm">
-              Inscrições em breve
-            </span>
+            <CourseSignup slug={c.slug} title={c.title} format={c.format} />
           </li>
         ))}
       </ul>

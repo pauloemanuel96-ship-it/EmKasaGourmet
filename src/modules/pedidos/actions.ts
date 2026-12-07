@@ -1,7 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
-import { productBySlug } from "@/demo/data";
+import { COURSES, productBySlug } from "@/demo/data";
 import { createClient } from "@/lib/supabase/server";
 import { requireStaff } from "@/modules/auth/staff";
 import { getStoreCatalog } from "@/modules/catalogo/store";
@@ -80,6 +80,18 @@ export async function sendOrder(
   const order = buildOrder(d.items, (slug) => {
     const p = bySlug.get(slug);
     if (p) return p;
+    const course = slug.startsWith("curso-")
+      ? COURSES.find((c) => `curso-${c.slug}` === slug)
+      : undefined;
+    if (course) {
+      return {
+        name: `Curso: ${course.title}`,
+        unitLabel: course.format,
+        priceCents: null,
+        isDemo: false,
+        comingSoon: false,
+      };
+    }
     const demo = productBySlug(slug);
     return demo
       ? {

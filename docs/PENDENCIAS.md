@@ -64,6 +64,7 @@
 - 🔴 WhatsApp oficial: sem o número, o botão de encomenda aparece como "Encomendas abrem em breve".
 - 🟠 Prazo final de encomenda e formas de retirada ou entrega do Natal.
 - 🟠 Pagamento online (D-059, etapa 2): conta Mercado Pago no CNPJ da Emkasa.
+- 🟠 Escola (D-063): confirmar nomes, formatos, valores e datas dos cursos (os textos vieram da demonstração).
 - 🔴 Horta e Naturais (D-056): preço e medida de venda (kg, maço, unidade, dúzia) dos 32 itens. As fotos atuais são de banco (D-062): trocar pelas da Emkasa quando houver. Dizer também se são orgânicos certificados e de qual produtor.
 - 🟠 BOX Orgânico: definir o que vem em cada BOX a partir dos 32 itens (o montador do BOX ainda usa itens de demonstração).
 - 🔴 Fotos de Natal (D-055): combos de tilápia e de bacalhau (cota de imagens do Canva acabou), Farofa Natalina, pudim e pavê. As 4 fotos de combo geradas no Canva (frango, strogonoff, medalhão, vegetariano) precisam ser baixadas pelo Paulo e salvas na pasta do projeto para entrarem no site.

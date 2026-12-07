@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BLACK_FRIDAY_END } from "@/modules/leads/popup-config";
+import { HOW_TO_OPEN_EVENT } from "@/components/loja/how-to-order";
 import { LEAD_OPEN_EVENT } from "@/modules/leads/origin";
 
 export type Announcement = {
@@ -10,7 +11,7 @@ export type Announcement = {
   text: string;
   href?: string;
   /** Abre o aviso de ofertas (cadastro de contato) em vez de ir a uma página. */
-  action?: "ofertas";
+  action?: "ofertas" | "como-pedir";
   /** Destaque dourado (campanha). */
   gold?: boolean;
 };
@@ -61,11 +62,19 @@ export function AnnouncementTicker({ items }: { items: Announcement[] }) {
               >
                 {inner}
               </Link>
-            ) : i.action === "ofertas" ? (
+            ) : i.action ? (
               <button
                 type="button"
                 tabIndex={copy ? -1 : undefined}
-                onClick={() => window.dispatchEvent(new Event(LEAD_OPEN_EVENT))}
+                onClick={() =>
+                  window.dispatchEvent(
+                    new Event(
+                      i.action === "como-pedir"
+                        ? HOW_TO_OPEN_EVENT
+                        : LEAD_OPEN_EVENT,
+                    ),
+                  )
+                }
                 className={`${cls} hover:underline`}
               >
                 {inner}

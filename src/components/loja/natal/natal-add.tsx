@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { productBySlug } from "@/demo/data";
 import { demo, useDemo } from "@/demo/store";
 import type { StoreProduct } from "@/modules/catalogo/store-types";
 import { cartSnap } from "@/modules/natal/cart";
 
-/** Botão rápido de "adicionar" dos cartões de Natal. */
+/** Botão rápido "Adicionar à lista" dos cartões (Natal e loja, D-063). */
 export function NatalAdd({
   product,
   tone = "dark",
@@ -29,7 +30,13 @@ export function NatalAdd({
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
-        const r = demo.addToCart(product.slug, 1, cartSnap(product));
+        const inDemoList =
+          product.isDemo && Boolean(productBySlug(product.slug));
+        const r = demo.addToCart(
+          product.slug,
+          1,
+          inDemoList ? undefined : cartSnap(product),
+        );
         if (r.ok) {
           setFlash(true);
           setTimeout(() => setFlash(false), 1400);

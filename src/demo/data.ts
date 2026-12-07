@@ -487,8 +487,7 @@ export const PRODUCTS: Product[] = [
     priceCents: 1890,
     storage: "ambiente",
     short: "Ervas desidratadas para finalizar pratos.",
-    description:
-      "Salsa, cebolinha, manjericão e alho desidratados. [Demonstração]",
+    description: "Salsa, cebolinha, manjericão e alho desidratados.",
     ingredients: ["Salsa", "Cebolinha", "Manjericão", "Alho", "Sal rosa"],
     contains: [],
     mayContain: [],
@@ -507,7 +506,7 @@ export const PRODUCTS: Product[] = [
     priceCents: 2190,
     storage: "ambiente",
     short: "Cúrcuma, gengibre e canela para bebidas.",
-    description: "Mistura para leite dourado e chás. [Demonstração]",
+    description: "Mistura para leite dourado e chás.",
     ingredients: ["Cúrcuma", "Gengibre", "Canela", "Pimenta-do-reino"],
     contains: [],
     mayContain: [],
@@ -666,7 +665,7 @@ export const COURSES: Course[] = [
     format: "Curso online · 8 aulas",
     priceCents: 19700,
     lessons: 8,
-    summary: "Planejamento da semana, bases, molhos e marmitas. [Demonstração]",
+    summary: "Planejamento da semana, bases, molhos e marmitas.",
   },
   {
     slug: "aproveitamento-integral",
@@ -674,7 +673,7 @@ export const COURSES: Course[] = [
     format: "Oficina presencial · 3 h",
     priceCents: 12000,
     lessons: 1,
-    summary: "Cascas, talos e sementes que viram receitas. [Demonstração]",
+    summary: "Cascas, talos e sementes que viram receitas.",
   },
   {
     slug: "primeiros-passos",
@@ -682,7 +681,7 @@ export const COURSES: Course[] = [
     format: "Minicurso gratuito · 3 aulas",
     priceCents: null,
     lessons: 3,
-    summary: "Conteúdo de boas-vindas para novos clientes. [Demonstração]",
+    summary: "Conteúdo de boas-vindas para novos clientes.",
   },
 ];
 

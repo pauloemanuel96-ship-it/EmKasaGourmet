@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { CookiePreferencesLink } from "@/components/loja/cookie-consent";
+import { HowToOrderLink } from "@/components/loja/how-to-order";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SOCIAL } from "@/lib/site";
 import { whatsappLink } from "@/modules/catalogo/store-types";
@@ -128,7 +129,12 @@ export function SiteFooter() {
                 {l.label}
               </Link>
             ))}
-            {g.title === "Sua conta" && <CookiePreferencesLink />}
+            {g.title === "Sua conta" && (
+              <>
+                <HowToOrderLink className="text-ink-600 hover:text-forest-900 w-fit text-left" />
+                <CookiePreferencesLink />
+              </>
+            )}
           </nav>
         ))}
       </div>

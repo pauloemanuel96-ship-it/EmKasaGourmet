@@ -110,8 +110,8 @@ export default async function ProdutoPage({
             priority
             sizes="(min-width: 768px) 50vw, 100vw"
           />
-          {p.isDemo && (
-            <DemoTag soon={p.comingSoon} className="absolute top-3 left-3" />
+          {p.isDemo && !p.comingSoon && (
+            <DemoTag className="absolute top-3 left-3" />
           )}
           {p.gallery.length > 0 && (
             <ul className="mt-4 grid grid-cols-3 gap-3" aria-label="Mais fotos">
@@ -161,7 +161,7 @@ export default async function ProdutoPage({
           {p.isDemo && (
             <p className="bg-sand-200 rounded-(--radius-control) p-3 text-sm">
               {p.comingSoon
-                ? "Em breve na loja. Preço, embalagem, ingredientes e alergênicos estão sendo cadastrados."
+                ? "Produto da casa, sob encomenda. Preço, embalagem e ingredientes são confirmados com você pela equipe."
                 : "Produto de demonstração: preço e disponibilidade são fictícios e ele não está à venda."}
             </p>
           )}
@@ -215,9 +215,7 @@ export default async function ProdutoPage({
               rel="noopener noreferrer"
               className="border-forest-900 text-forest-900 hover:bg-sand-200 flex min-h-11 items-center justify-center rounded-(--radius-control) border px-5 font-medium"
             >
-              {p.comingSoon
-                ? "Quero ser avisado pelo WhatsApp"
-                : "Prefere conversar? Fale pelo WhatsApp"}
+              Prefere conversar? Fale pelo WhatsApp
             </a>
           )}
           {natal && pairings.length > 0 && (

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CartView } from "@/components/loja/cart-view";
+import { HowToOrderLink } from "@/components/loja/how-to-order";
 import { getStoreCatalog } from "@/modules/catalogo/store";
 
 export const metadata: Metadata = { title: "Minha lista de interesses" };
@@ -12,7 +13,8 @@ export default function CarrinhoPage() {
       <p className="text-ink-600 mt-2">
         Junte aqui o que te interessa e envie a solicitação para a nossa equipe.
         A gente confirma valores, data e entrega com você pelo WhatsApp. Nada é
-        cobrado no site.
+        cobrado no site.{" "}
+        <HowToOrderLink className="text-forest-900 font-medium underline underline-offset-4" />
       </p>
       <Suspense fallback={<CartView whatsapp={null} />}>
         <CartWithContact />
