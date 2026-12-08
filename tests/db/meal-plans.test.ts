@@ -60,9 +60,16 @@ describe("Refeições da Chef (D-064)", () => {
   it("fluxo completo: equipe envia, cliente aprova pelo link dentro dos limites", async () => {
     const [{ r }] = await request({ userId: CLIENT }, 10, "79999990003");
     // a cliente vê o próprio pedido; visitante não lê a tabela
+    // a cliente não lê a tabela; vê os seus pela função (sem anotação interna)
     expect(
       await run({ userId: CLIENT }, "select code from public.meal_plans"),
+    ).toEqual([]);
+    expect(
+      await run({ userId: CLIENT }, "select code from public.my_meal_plans()"),
     ).toEqual([{ code: r.code }]);
+    await expect(
+      run({ anon: true }, "select * from public.my_meal_plans()"),
+    ).rejects.toThrow(/permission/i);
     await expect(
       run({ anon: true }, "select * from public.meal_plans"),
     ).rejects.toThrow(/permission/i);

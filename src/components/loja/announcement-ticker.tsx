@@ -36,7 +36,7 @@ export function AnnouncementTicker({ items }: { items: Announcement[] }) {
   const row = (copy: boolean) => (
     <ul aria-hidden={copy || undefined} className="flex shrink-0 items-center">
       {list.map((i) => {
-        const tone = i.gold ? "text-[#fed216]" : "text-cream-50";
+        const tone = i.gold ? "text-[#fed216]" : "text-[#faf6ee]";
         const inner = (
           <>
             <span
@@ -91,7 +91,7 @@ export function AnnouncementTicker({ items }: { items: Announcement[] }) {
   return (
     <section
       aria-label="Novidades da Emkasa"
-      className="ticker bg-forest-900 relative overflow-hidden text-xs"
+      className="ticker relative overflow-hidden bg-[#16271b] text-xs"
     >
       <div className="ticker-track flex w-max">
         {row(false)}

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
   CONSENT_GROUPS,
@@ -80,7 +81,11 @@ export function CookieConsent() {
         </p>
         <p className="text-sm text-[#faf6ee]/80">
           Usamos o necessário para a loja funcionar. Medição e anúncios só com a
-          sua permissão, e você muda isso quando quiser no rodapé.
+          sua permissão, e você muda isso quando quiser no rodapé.{" "}
+          <Link href="/privacidade" className="underline">
+            Saiba mais
+          </Link>
+          .
         </p>
 
         {details && (

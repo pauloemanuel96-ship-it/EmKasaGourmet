@@ -134,6 +134,12 @@ export function SiteFooter() {
               <>
                 <HowToOrderLink className="text-ink-600 hover:text-forest-900 w-fit text-left" />
                 <CookiePreferencesLink />
+                <Link
+                  href="/privacidade"
+                  className="text-ink-600 hover:text-forest-900 w-fit"
+                >
+                  Privacidade
+                </Link>
               </>
             )}
           </nav>

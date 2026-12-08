@@ -39,7 +39,10 @@ function useStage(kind: StageKind) {
   const boxRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const handleRef = useRef<StageHandle | null>(null);
-  const [live, setLive] = useState(false);
+  // "loading": nada aparece (evita a foto piscar antes do 3D);
+  // "live": cena 3D; "photo": aparelho sem 3D ou falha, fica a foto.
+  const [mode, setMode] = useState<"loading" | "live" | "photo">("loading");
+  const live = mode === "live";
   const [inJar, setInJar] = useState<boolean[]>(() =>
     STAGE_INGREDIENTS.map(() => false),
   );
@@ -47,7 +50,11 @@ function useStage(kind: StageKind) {
   useEffect(() => {
     const box = boxRef.current;
     const canvas = canvasRef.current;
-    if (!box || !canvas || !canRun3D()) return;
+    if (!box || !canvas) return;
+    if (!canRun3D()) {
+      const id = requestAnimationFrame(() => setMode("photo"));
+      return () => cancelAnimationFrame(id);
+    }
     let cancelled = false;
     let loading = false;
     let handle: StageHandle | null = null;
@@ -96,7 +103,7 @@ function useStage(kind: StageKind) {
             onState: (state) => setInJar(state),
           });
           handleRef.current = handle;
-          setLive(true);
+          setMode("live");
           window.addEventListener("resize", onResize);
           window.addEventListener("scroll", onScroll, { passive: true });
           sync();
@@ -104,6 +111,7 @@ function useStage(kind: StageKind) {
         })
         .catch(() => {
           // Falhou ao criar a cena: fica a foto.
+          if (!cancelled) setMode("photo");
         });
     };
     // Perto da tela: baixa e cria. Na tela: anima.
@@ -136,7 +144,7 @@ function useStage(kind: StageKind) {
   }, [kind]);
 
   const toggle = useCallback((id: string) => handleRef.current?.toggle(id), []);
-  return { boxRef, canvasRef, live, inJar, toggle };
+  return { boxRef, canvasRef, live, mode, inJar, toggle };
 }
 
 /** Área da cena: a foto fica de reserva e some quando o 3D entra. */
@@ -144,6 +152,7 @@ function StageCanvas({
   boxRef,
   canvasRef,
   live,
+  mode,
   photo,
   priority = false,
   className = "",
@@ -151,6 +160,7 @@ function StageCanvas({
   boxRef: React.RefObject<HTMLDivElement | null>;
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   live: boolean;
+  mode: "loading" | "live" | "photo";
   photo: StagePhoto;
   priority?: boolean;
   className?: string;
@@ -158,11 +168,11 @@ function StageCanvas({
   return (
     <div ref={boxRef} className={`relative ${className}`}>
       <div
-        className={`absolute inset-0 grid place-items-center transition-opacity duration-500 ${live ? "pointer-events-none opacity-0" : "opacity-100"}`}
+        className={`absolute inset-0 grid place-items-center transition-opacity duration-500 ${mode === "photo" ? "opacity-100" : "pointer-events-none opacity-0"}`}
       >
         <Photo
           src={photo.url}
-          alt={live ? "" : photo.alt}
+          alt={mode === "photo" ? photo.alt : ""}
           priority={priority}
           sizes="(min-width: 768px) 420px, 80vw"
           className="w-[min(78%,340px)]"
@@ -186,7 +196,7 @@ const primary =
 
 /** Salada no pote: a pessoa tira e coloca os ingredientes. */
 export function SaladStage({ photo }: { photo: StagePhoto }) {
-  const { boxRef, canvasRef, live, inJar, toggle } = useStage("salad");
+  const { boxRef, canvasRef, live, mode, inJar, toggle } = useStage("salad");
   return (
     <section
       aria-labelledby="monte-do-seu-jeito"
@@ -212,6 +222,7 @@ export function SaladStage({ photo }: { photo: StagePhoto }) {
           boxRef={boxRef}
           canvasRef={canvasRef}
           live={live}
+          mode={mode}
           photo={photo}
           className="h-[44svh] min-h-[300px] md:col-start-2 md:row-span-2 md:row-start-1 md:h-[min(72svh,580px)]"
         />
@@ -266,7 +277,7 @@ export function SaladStage({ photo }: { photo: StagePhoto }) {
 
 /** Farofa: o pote transparente abre e mostra a farofa. */
 export function FarofaStage({ photo }: { photo: StagePhoto }) {
-  const { boxRef, canvasRef, live } = useStage("farofa");
+  const { boxRef, canvasRef, live, mode } = useStage("farofa");
   return (
     <section
       aria-labelledby="farofa-nutritiva"
@@ -298,6 +309,7 @@ export function FarofaStage({ photo }: { photo: StagePhoto }) {
           boxRef={boxRef}
           canvasRef={canvasRef}
           live={live}
+          mode={mode}
           photo={photo}
           className="h-[48svh] min-h-[320px] md:h-[min(66svh,520px)]"
         />
@@ -317,7 +329,7 @@ export function BoxStage({
   photo: StagePhoto;
   children: React.ReactNode;
 }) {
-  const { boxRef, canvasRef, live } = useStage("box");
+  const { boxRef, canvasRef, live, mode } = useStage("box");
   return (
     <section
       aria-labelledby="box-titulo"
@@ -338,6 +350,7 @@ export function BoxStage({
           boxRef={boxRef}
           canvasRef={canvasRef}
           live={live}
+          mode={mode}
           photo={photo}
           priority
           className="h-[40svh] min-h-[280px] md:h-[min(62svh,500px)]"

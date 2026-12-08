@@ -482,11 +482,11 @@
 }
 .ticker::before {
   left: 0;
-  background: linear-gradient(90deg, var(--color-forest-900), transparent);
+  background: linear-gradient(90deg, #16271b, transparent);
 }
 .ticker::after {
   right: 0;
-  background: linear-gradient(270deg, var(--color-forest-900), transparent);
+  background: linear-gradient(270deg, #16271b, transparent);
 }
 @media (prefers-reduced-motion: reduce) {
   .ticker {

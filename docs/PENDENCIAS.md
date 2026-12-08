@@ -128,3 +128,11 @@ Com isso pronto, entram os botões "Continuar com Google" e "Continuar com Faceb
 - [ ] Confirmar se o limite "a cada 10" deve arredondar para cima (hoje 15 refeições com 2 opções a cada 10 liberam 3).
 - [ ] Mandar o cardápio fixo de opções, se quiserem que o painel já venha preenchido.
 - [ ] Blends: confirmar que Blend Golden e Blend Vegano Tempero Verde também são da linha de blends com cardápio no WhatsApp.
+
+## Auditoria de 07/12/2026: o que só o Paulo faz
+
+- [ ] Supabase → Authentication → ligar "Leaked password protection" (bloqueia senhas vazadas).
+- [ ] Revisar a página /privacidade com um profissional e informar razão social, CNPJ, endereço e um e-mail de contato para privacidade.
+- [ ] Decidir se BOX e Clube continuam com dados de demonstração (preços, pontos) ou se saem do menu até ter as regras reais.
+- [ ] Página Termos de uso (depende das regras de entrega, pagamento e cancelamento).
+- [ ] As visões públicas do catálogo (`v_store_*`) rodam com permissão do dono, de propósito, para mostrar só o que é público; revisar quando os produtos forem cadastrados no banco.

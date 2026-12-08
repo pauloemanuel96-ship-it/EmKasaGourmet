@@ -89,13 +89,13 @@ describe("Pedidos do site (D-059)", () => {
     ).toHaveLength(0);
   });
 
-  it("cliente logado vê o próprio pedido", async () => {
+  it("cliente não lê a linha do pedido (anotação interna fica com a equipe)", async () => {
     await send({ userId: CLIENT }, { phone: "79911112222" });
     const mine = await run(
       { userId: CLIENT },
       "select phone from public.order_requests",
     );
-    expect(mine).toEqual([{ phone: "79911112222" }]);
+    expect(mine).toEqual([]);
   });
 
   it("recusa carrinho vazio, item inválido, entrega sem bairro e data passada", async () => {

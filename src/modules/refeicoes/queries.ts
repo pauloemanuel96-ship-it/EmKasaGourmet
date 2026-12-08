@@ -65,19 +65,17 @@ export async function getMealPlanByToken(
   return (data as MealPlanView | null) ?? null;
 }
 
-/** Minha Casa: pedidos da pessoa logada (o RLS filtra). */
+/** Minha Casa e aviso do topo: pedidos da pessoa logada (sem anotações internas). */
 export async function myMealPlans(): Promise<
   Pick<MealPlanRow, "code" | "token" | "status" | "quantity" | "created_at">[]
 > {
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return [];
-  const { data, error } = await supabase
-    .from("meal_plans")
-    .select("code, token, status, quantity, created_at")
-    .eq("user_id", auth.user.id)
-    .order("created_at", { ascending: false })
-    .limit(10);
+  const { data, error } = await supabase.rpc("my_meal_plans");
   if (error) return [];
-  return data;
+  return (data ?? []) as Pick<
+    MealPlanRow,
+    "code" | "token" | "status" | "quantity" | "created_at"
+  >[];
 }

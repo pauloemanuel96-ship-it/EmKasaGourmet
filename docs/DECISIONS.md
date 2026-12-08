@@ -275,3 +275,13 @@ Pedido do Paulo: tudo com foto, escolhendo as que menos parecem "foto de interne
 - Só a Salada no pote (`salada-no-pote`) e os Blends veganos (`blend-*`) não vão para a lista, porque têm vários sabores. O botão é "Receber cardápio de saladas" / "Receber cardápio de blends", que abre o WhatsApp da Emkasa com a mensagem pedindo o cardápio disponível (rota `/whatsapp/saladas` ou `/whatsapp/blends`, com o número das configurações). A venda fecha no WhatsApp.
 - Todo o resto (inclusive Salada Margarita) segue normal: "Adicionar à lista" e envio da solicitação no final.
 - O botão aparece no cartão da vitrine, na página do produto e, para saladas, na seção "Salada no pote" da home.
+
+## D-066 — Auditoria completa de 07/12/2026: correções · **Aceita (07/12/2026)**
+
+- Foto que "piscava": nas seções 3D (BOX, Salada no pote, Farofa) a foto de reserva aparecia enquanto o 3D carregava. Na página do BOX ela é a foto da salada. Agora a foto só aparece quando o aparelho não roda 3D ou a cena falha.
+- Tema escuro: a faixa de avisos do topo ficava ilegível (texto amarelo em fundo claro). Ela passa a ter cores fixas.
+- Página "não encontrada" própria em pt-BR (antes era a padrão, em inglês, branca no modo escuro). O botão de cardápio no WhatsApp sem número cadastrado volta para a Loja (antes ia para /contato, que não existe).
+- Página /privacidade (LGPD), com link no rodapé e no aviso de cookies. Precisa de revisão jurídica e dos dados da empresa (ver PENDENCIAS).
+- Painel: quadro "O que precisa de você" no topo do Início, com números reais (listas novas, refeições para montar e aprovadas, Chef em casa).
+- Banco (migration 0017): o visitante não escreve direto em nenhuma tabela (só pelas funções próprias); TRUNCATE sai de todos os papéis do site; a função de gatilho `customers_fill_email` sai da API; índices nas chaves de usuário.
+- Privacidade: a cliente logada deixou de ler a linha inteira dos próprios pedidos, Chef e refeições, porque ela trazia a anotação interna da equipe. A Minha Casa usa `my_meal_plans()`, que entrega só código, link, situação e quantidade.

@@ -91,14 +91,16 @@ describe("Chef Emkasa: pedidos de proposta", () => {
     );
   });
 
-  it("logado: o pedido fica ligado à conta e a pessoa vê só os seus", async () => {
+  it("logado: o pedido fica ligado à conta; a cliente não lê a linha (anotação interna)", async () => {
     await ask({ userId: CLIENT }, { phone: "79955556666" });
-    const mine = (await run(
-      { userId: CLIENT },
-      "select user_id from public.chef_requests",
+    expect(
+      await run({ userId: CLIENT }, "select user_id from public.chef_requests"),
+    ).toHaveLength(0);
+    const [row] = (await run(
+      { userId: OWNER },
+      "select user_id from public.chef_requests where phone = '79955556666'",
     )) as { user_id: string }[];
-    expect(mine).toHaveLength(1);
-    expect(mine[0].user_id).toBe(CLIENT);
+    expect(row.user_id).toBe(CLIENT);
   });
 
   it("dono muda o andamento; operação não vê os pedidos", async () => {

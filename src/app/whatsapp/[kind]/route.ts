@@ -13,5 +13,5 @@ export async function GET(
   if (!menu) return NextResponse.redirect(new URL("/loja", request.url), 302);
   const { whatsapp } = await getStoreCatalog();
   const wa = whatsappLink(whatsapp, menu.message);
-  return NextResponse.redirect(wa ?? new URL("/contato", request.url), 302);
+  return NextResponse.redirect(wa ?? new URL("/loja", request.url), 302);
 }
