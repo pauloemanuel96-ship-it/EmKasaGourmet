@@ -17,7 +17,9 @@ export default function AdminHomePage() {
         <AdminInbox />
       </Suspense>
       <TrafficPulse />
-      <Dashboard />
+      <Suspense fallback={null}>
+        <Dashboard />
+      </Suspense>
     </AdminPage>
   );
 }

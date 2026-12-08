@@ -285,3 +285,8 @@ Pedido do Paulo: tudo com foto, escolhendo as que menos parecem "foto de interne
 - Painel: quadro "O que precisa de você" no topo do Início, com números reais (listas novas, refeições para montar e aprovadas, Chef em casa).
 - Banco (migration 0017): o visitante não escreve direto em nenhuma tabela (só pelas funções próprias); TRUNCATE sai de todos os papéis do site; a função de gatilho `customers_fill_email` sai da API; índices nas chaves de usuário.
 - Privacidade: a cliente logada deixou de ler a linha inteira dos próprios pedidos, Chef e refeições, porque ela trazia a anotação interna da equipe. A Minha Casa usa `my_meal_plans()`, que entrega só código, link, situação e quantidade.
+
+## D-067 — Aviso de cookies compacto e painel com números reais · **Aceita (07/12/2026)**
+
+- Aviso de cookies no celular: de cerca de meia tela para uma faixa de ~125 px (texto curto, "Saiba mais · Escolher" na mesma linha, dois botões). No computador continua com título. "Escolher" abre as chaves como antes.
+- Início do painel: saem faturamento, assinatura e pedidos de demonstração. Entram números reais do mês (solicitações, valor fechado = listas confirmadas/pagas/entregues + refeições aprovadas a R$ 35, unidades de refeições aprovadas, contatos novos) e as 6 últimas solicitações. Só owner e admin veem números; os atalhos levam para Pedidos e Refeições.

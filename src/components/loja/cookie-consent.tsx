@@ -59,33 +59,52 @@ export function CookieConsent() {
   if (!open) return null;
 
   const btn =
-    "min-h-11 flex-1 rounded-full px-5 text-sm font-semibold whitespace-nowrap transition-transform active:scale-[0.97]";
+    "min-h-11 flex-1 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-transform active:scale-[0.97]";
 
   return (
     <section
       aria-labelledby="cookies-titulo"
-      className="cookie-card fixed inset-x-3 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-xl overflow-hidden rounded-3xl border border-[#faf6ee]/15 text-[#faf6ee] shadow-2xl md:inset-x-auto md:bottom-5 md:left-5"
+      className="cookie-card fixed inset-x-3 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-xl overflow-hidden rounded-2xl border border-[#faf6ee]/15 text-[#faf6ee] shadow-2xl sm:rounded-3xl md:inset-x-auto md:bottom-5 md:left-5"
       style={{
         background:
           "radial-gradient(120% 120% at 0% 0%, #2c4a37 0%, #16271b 55%, #0b150e 100%)",
       }}
     >
-      <div className="flex flex-col gap-3 p-5 sm:p-6">
+      <div
+        className={`flex flex-col ${details ? "gap-3 p-5 sm:p-6" : "gap-2.5 p-4 sm:gap-3 sm:p-6"}`}
+      >
         <p
           id="cookies-titulo"
           ref={titleRef}
           tabIndex={-1}
-          className="font-serif text-xl text-[#faf6ee] outline-none"
+          className={`font-serif text-xl text-[#faf6ee] outline-none ${details ? "" : "sr-only sm:not-sr-only"}`}
         >
           Cookies, do seu jeito
         </p>
-        <p className="text-sm text-[#faf6ee]/80">
-          Usamos o necessário para a loja funcionar. Medição e anúncios só com a
-          sua permissão, e você muda isso quando quiser no rodapé.{" "}
+        <p className="text-[13px] leading-snug text-[#faf6ee]/85 sm:text-sm">
+          <span className="sm:hidden">
+            Usamos cookies para a loja funcionar. Medição e anúncios só se você
+            permitir.{" "}
+          </span>
+          <span className="hidden sm:inline">
+            Usamos o necessário para a loja funcionar. Medição e anúncios só com
+            a sua permissão, e você muda isso quando quiser no rodapé.{" "}
+          </span>
           <Link href="/privacidade" className="underline">
             Saiba mais
           </Link>
-          .
+          {!details && (
+            <>
+              {" · "}
+              <button
+                type="button"
+                onClick={() => setDetails(true)}
+                className="-my-2 inline-block py-2 font-medium underline underline-offset-2"
+              >
+                Escolher
+              </button>
+            </>
+          )}
         </p>
 
         {details && (
@@ -131,7 +150,7 @@ export function CookieConsent() {
           </ul>
         )}
 
-        <div className="flex flex-wrap gap-2 pt-1">
+        <div className="flex gap-2">
           {details ? (
             <button
               type="button"
@@ -159,15 +178,6 @@ export function CookieConsent() {
             </>
           )}
         </div>
-        {!details && (
-          <button
-            type="button"
-            onClick={() => setDetails(true)}
-            className="min-h-11 self-start text-sm font-medium text-[#faf6ee]/85 underline underline-offset-4"
-          >
-            Escolher o que permitir
-          </button>
-        )}
       </div>
     </section>
   );
