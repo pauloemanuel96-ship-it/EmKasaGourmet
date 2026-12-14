@@ -43,7 +43,7 @@ function Card({ item, priority }: { item: NatalItem; priority: boolean }) {
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
           {combo ? (
             <span className="rounded-full bg-[#f3dfa2] px-3 py-1 text-xs font-semibold text-[#3d1216]">
-              Combo · 6 pessoas
+              Combo · 4 pessoas
             </span>
           ) : (
             item.size && (
@@ -160,7 +160,7 @@ export function NatalMenu() {
           Monte a mesa da sua ceia
         </h2>
         <p className="max-w-xl text-[#faf6ee]/75">
-          Combos prontos para 6 pessoas ou pratos avulsos para montar do seu
+          Combos prontos para 4 pessoas ou pratos avulsos para montar do seu
           jeito. Tudo sob encomenda, feito pela cozinha da Chef Angela.
         </p>
         <p className="mt-1 inline-flex items-center gap-2 rounded-full border border-[#f3dfa2]/40 px-4 py-1.5 text-sm text-[#faf6ee]">

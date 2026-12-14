@@ -37,7 +37,7 @@ describe("cardápio de Natal", () => {
     }
   });
 
-  it("combos servem 6 pessoas e têm preço; os 6 combos informados estão lá", () => {
+  it("combos servem 4 pessoas e têm preço; os 6 combos informados estão lá", () => {
     const combos = NATAL_ITEMS.filter((i) => i.kind === "combo");
     expect(combos).toHaveLength(6);
     for (const c of combos) {

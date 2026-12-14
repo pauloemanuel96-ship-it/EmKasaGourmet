@@ -7,8 +7,8 @@ import { NATAL_STOCK, unsplash } from "@/lib/stock-photos";
  * entra no carrinho com o valor a confirmar).
  *
  * Regras do cardápio (Paulo, 30/11/2026): sem camarão, peixe de couro, carne
- * suína ou macarrão com queijo. Combos servem 6 pessoas. Farofas em travessa
- * para 6 pessoas. Ingredientes e alergênicos são confirmados no pedido, nunca
+ * suína ou macarrão com queijo. Combos servem 4 pessoas. Farofas em travessa
+ * para 6 pessoas (a confirmar). Ingredientes e alergênicos são confirmados no pedido, nunca
  * deduzidos por esta lista.
  */
 
@@ -18,7 +18,7 @@ export type NatalCourseId =
 export type NatalItem = {
   slug: string;
   name: string;
-  /** Combo para 6 pessoas, ou prato individual (conta para o desconto). */
+  /** Combo para 4 pessoas, ou prato individual (conta para o desconto). */
   kind: "combo" | "individual";
   course: NatalCourseId;
   description: string;
@@ -34,7 +34,7 @@ export type NatalItem = {
 };
 
 export const NATAL_COURSES: { id: NatalCourseId; title: string }[] = [
-  { id: "combos", title: "Combos para 6 pessoas" },
+  { id: "combos", title: "Combos para 4 pessoas" },
   { id: "principais", title: "Pratos principais" },
   { id: "entradas", title: "Entradas e quiches" },
   { id: "saladas", title: "Saladas e acompanhamentos" },
@@ -53,12 +53,12 @@ export const NATAL_COMBO_RATE = 0.05;
 const foto = (file: string) => `/fotos/natal/${file}.webp`;
 const stock = (k: keyof typeof NATAL_STOCK) => unsplash(NATAL_STOCK[k]);
 const COMBO_TEXT =
-  "Combo completo para 6 pessoas: o prato principal e três acompanhamentos, prontos para a mesa.";
-const SERVES_6 = "Serve 6 pessoas";
+  "Combo completo para 4 pessoas: o prato principal e três acompanhamentos, prontos para a mesa.";
+const SERVES_4 = "Serve 4 pessoas";
 const TRAVESSA_6 = "Travessa para 6 pessoas";
 
 export const NATAL_ITEMS: NatalItem[] = [
-  // Combos para 6 pessoas
+  // Combos para 4 pessoas
   {
     slug: "natal-combo-frango-assado",
     name: "Frango Assado Especial",
@@ -71,29 +71,11 @@ export const NATAL_ITEMS: NatalItem[] = [
       "Batatas douradas",
       "Farofa natalina",
     ],
-    size: SERVES_6,
+    size: SERVES_4,
     priceCents: 54000,
     photo: stock("frango"),
     alt: "Frango assado com ervas, arroz à grega, batatas douradas e farofa natalina",
     pairsWith: ["natal-pudim", "natal-pave", "natal-salada-grao-de-bico"],
-  },
-  {
-    slug: "natal-combo-strogonoff",
-    name: "Strogonoff de Frango",
-    kind: "combo",
-    course: "combos",
-    description: COMBO_TEXT,
-    includes: [
-      "Strogonoff de frango",
-      "Arroz branco",
-      "Batata palha",
-      "Salada tropical",
-    ],
-    size: SERVES_6,
-    priceCents: 45000,
-    photo: stock("strogonoff"),
-    alt: "Strogonoff de frango com arroz branco, batata palha e salada tropical",
-    pairsWith: ["natal-pave", "natal-pudim", "natal-farofa-natalina"],
   },
   {
     slug: "natal-combo-medalhao",
@@ -107,9 +89,9 @@ export const NATAL_ITEMS: NatalItem[] = [
       "Arroz com brócolis",
       "Legumes salteados",
     ],
-    size: SERVES_6,
+    size: SERVES_4,
     priceCents: 69000,
-    photo: stock("medalhao"),
+    photo: foto("medalhao-molho-madeira"),
     alt: "Medalhões ao molho madeira com purê de batatas, arroz com brócolis e legumes",
     pairsWith: ["natal-pave", "natal-farofa-natalina", "natal-pudim"],
   },
@@ -125,7 +107,7 @@ export const NATAL_ITEMS: NatalItem[] = [
       "Purê de macaxeira",
       "Farofa especial de legumes",
     ],
-    size: SERVES_6,
+    size: SERVES_4,
     priceCents: 48000,
     photo: stock("vegetariano"),
     alt: "Legumes recheados com arroz com castanhas, purê de macaxeira e farofa de legumes",
@@ -147,9 +129,9 @@ export const NATAL_ITEMS: NatalItem[] = [
       "Purê de macaxeira",
       "Legumes salteados",
     ],
-    size: SERVES_6,
+    size: SERVES_4,
     priceCents: 58500,
-    photo: stock("tilapia"),
+    photo: foto("tilapia-ao-forno"),
     alt: "Filé de tilápia ao forno com arroz com legumes, purê de macaxeira e legumes",
     pairsWith: [
       "natal-salada-grao-de-bico",
@@ -169,7 +151,7 @@ export const NATAL_ITEMS: NatalItem[] = [
       "Arroz com brócolis",
       "Legumes assados",
     ],
-    size: SERVES_6,
+    size: SERVES_4,
     priceCents: 84000,
     photo: stock("bacalhau"),
     alt: "Bacalhau ao forno com batatas ao azeite, arroz com brócolis e legumes assados",
@@ -178,13 +160,30 @@ export const NATAL_ITEMS: NatalItem[] = [
 
   // Pratos principais
   {
+    slug: "natal-combo-strogonoff",
+    name: "Strogonoff de Frango",
+    kind: "combo",
+    course: "combos",
+    description: COMBO_TEXT,
+    includes: [
+      "Strogonoff de frango",
+      "Arroz branco",
+      "Batata palha",
+      "Salada tropical",
+    ],
+    size: SERVES_4,
+    priceCents: 45000,
+    photo: foto("strogonoff-de-frango"),
+    alt: "Strogonoff de frango com arroz branco, batata palha e salada tropical",
+    pairsWith: ["natal-pave", "natal-pudim", "natal-farofa-natalina"],
+  },
+  {
     slug: "natal-peru-recheado",
     name: "Peru recheado com farofa natalina",
     kind: "individual",
     course: "principais",
     description:
       "Peru assado inteiro, dourado no forno e recheado com a farofa natalina da casa.",
-    size: "Aprox. 5 kg",
     priceCents: null,
     photo: foto("peru-recheado"),
     alt: "Peru assado recheado com farofa, com laço dourado, figos e ameixas na travessa",
@@ -201,7 +200,6 @@ export const NATAL_ITEMS: NatalItem[] = [
     course: "principais",
     description:
       "Com tomatinhos confitados, batatas a murro e brócolis regados com azeite português.",
-    size: "3 postas, aprox. 1,3 kg",
     priceCents: null,
     photo: foto("lombo-de-bacalhau"),
     alt: "Postas de bacalhau com tomatinhos, batatas a murro e brócolis numa travessa dourada",
@@ -323,7 +321,7 @@ export const NATAL_ITEMS: NatalItem[] = [
       "Farofa especial com ingredientes selecionados e toque natalino.",
     size: TRAVESSA_6,
     priceCents: 8500,
-    photo: "/fotos/farofa-nutritiva-de-soja.webp",
+    photo: foto("farofa-natalina"),
     alt: "Travessa de farofa natalina",
     pairsWith: ["natal-peru-recheado", "natal-arroz-natalino", "natal-pudim"],
   },
@@ -392,5 +390,5 @@ export function natalPairings(slug: string): NatalItem[] {
 
 /** Rótulo do item no carrinho e nas listas. */
 export function natalUnitLabel(item: NatalItem): string {
-  return item.size ?? (item.kind === "combo" ? SERVES_6 : "Unidade");
+  return item.size ?? (item.kind === "combo" ? SERVES_4 : "Unidade");
 }

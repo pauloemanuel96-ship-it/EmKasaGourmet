@@ -13,10 +13,10 @@ import {
 export const metadata: Metadata = {
   title: "Natal Emkasa",
   description:
-    "Combos de Natal para 6 pessoas e pratos avulsos sob encomenda, preparados pela cozinha da Chef Angela. Monte seu combo e ganhe 5%.",
+    "Combos de Natal para 4 pessoas e pratos avulsos sob encomenda, preparados pela cozinha da Chef Angela. Monte seu combo e ganhe 5%.",
   // Prévia ao compartilhar no WhatsApp e no Instagram: a mesa de Natal.
   openGraph: {
-    title: "Natal Emkasa · combos para 6 pessoas e monte o seu com 5%",
+    title: "Natal Emkasa · combos para 4 pessoas e monte o seu com 5%",
     description:
       "Ceia de Natal sob encomenda em Aracaju, pela cozinha da Chef Angela. Encomendas até 23 de dezembro.",
     images: [
@@ -63,7 +63,7 @@ export default async function NatalPage() {
   // Destaques do Natal (no lugar da árvore 3D, retirada a pedido do Paulo).
   const highlights = [
     {
-      eyebrow: "Combos para 6 pessoas",
+      eyebrow: "Combos para 4 pessoas",
       title: "A partir de R$ 450",
       text: "Prato principal e três acompanhamentos, prontos para a mesa.",
     },
@@ -113,7 +113,7 @@ export default async function NatalPage() {
               <em style={{ color: GOLD }}>senta à mesa.</em>
             </h1>
             <p className="text-base text-[#faf6ee]/85 sm:text-lg">
-              Combos para 6 pessoas e pratos avulsos para montar a sua ceia,
+              Combos para 4 pessoas e pratos avulsos para montar a sua ceia,
               preparados pela cozinha da Chef Angela. Encomendas até{" "}
               {NATAL_ORDER_DEADLINE_LABEL}.
             </p>
@@ -175,7 +175,7 @@ export default async function NatalPage() {
           {[
             [
               "Monte sua lista",
-              "Um combo para 6 pessoas ou 3 pratos avulsos com 5% de desconto.",
+              "Um combo para 4 pessoas ou 3 pratos avulsos com 5% de desconto.",
             ],
             [
               "Envie a solicitação",

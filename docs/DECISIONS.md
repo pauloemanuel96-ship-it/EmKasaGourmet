@@ -290,3 +290,10 @@ Pedido do Paulo: tudo com foto, escolhendo as que menos parecem "foto de interne
 
 - Aviso de cookies no celular: de cerca de meia tela para uma faixa de ~125 px (texto curto, "Saiba mais · Escolher" na mesma linha, dois botões). No computador continua com título. "Escolher" abre as chaves como antes.
 - Início do painel: saem faturamento, assinatura e pedidos de demonstração. Entram números reais do mês (solicitações, valor fechado = listas confirmadas/pagas/entregues + refeições aprovadas a R$ 35, unidades de refeições aprovadas, contatos novos) e as 6 últimas solicitações. Só owner e admin veem números; os atalhos levam para Pedidos e Refeições.
+
+## D-068 — Natal: combos para 4 pessoas, novas fotos e ordem dos combos · **Aceita (14/12/2026)**
+
+- Todos os combos de Natal passam a servir 4 pessoas (antes 6), com os mesmos preços (confirmado pelo Paulo). As farofas continuam como travessa para 6 pessoas até ele dizer o contrário.
+- O Strogonoff de Frango vai para o fim da lista de combos (pedido do Paulo: dar preferência aos outros).
+- Pratos principais sem peso no cartão (Peru Recheado e Lombo de Bacalhau).
+- Fotos novas enviadas pelo Paulo: Tilápia ao Forno, Farofa Natalina, Strogonoff de Frango, Medalhão ao Molho Madeira (Natal); Laranja-lima, Laranja, Abacate, Jaca, Feijão-carioca, Fava e Feijão-preto (Horta, em `public/fotos/horta/`). A Horta aceita foto local ou Unsplash.

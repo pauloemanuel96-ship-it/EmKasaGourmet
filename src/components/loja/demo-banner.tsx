@@ -13,7 +13,7 @@ export async function DemoBanner() {
   if (HOME_CAMPAIGN === "natal") {
     items.push({
       id: "natal",
-      text: "Natal Emkasa: combos para 6 pessoas · monte o seu e ganhe 5% · encomendas até 23/12",
+      text: "Natal Emkasa: combos para 4 pessoas · monte o seu e ganhe 5% · encomendas até 23/12",
       href: "/natal",
       gold: true,
     });

@@ -37,7 +37,7 @@ export const LEAD_POPUP_COPY: Record<
   natal: {
     eyebrow: "Natal Emkasa",
     title: "Receba o cardápio de Natal completo",
-    text: "Combos para 6 pessoas, pratos avulsos com 5% no combo e novidades. Encomendas até 23/12.",
+    text: "Combos para 4 pessoas, pratos avulsos com 5% no combo e novidades. Encomendas até 23/12.",
     button: "Quero receber",
   },
   geral: {

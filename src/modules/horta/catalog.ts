@@ -132,7 +132,7 @@ export const HORTA_PRODUCTS: StoreProduct[] = ITEMS.map(
       available: true,
       inSeason: false,
       cover: photo
-        ? { url: unsplash(photo), alt: `${name} (imagem ilustrativa)` }
+        ? { url: photo.startsWith("/") ? photo : unsplash(photo), alt: `${name} (imagem ilustrativa)` }
         : null,
       gallery: [],
       tone: cat.tone,
