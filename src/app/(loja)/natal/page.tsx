@@ -64,7 +64,7 @@ export default async function NatalPage() {
   const highlights = [
     {
       eyebrow: "Combos para 4 pessoas",
-      title: "A partir de R$ 450",
+      title: "A partir de R$ 540",
       text: "Prato principal e três acompanhamentos, prontos para a mesa.",
     },
     {

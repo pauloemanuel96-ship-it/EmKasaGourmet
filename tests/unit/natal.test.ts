@@ -37,9 +37,11 @@ describe("cardápio de Natal", () => {
     }
   });
 
-  it("combos servem 4 pessoas e têm preço; os 6 combos informados estão lá", () => {
+  it("combos servem 4 pessoas e têm preço; os 4 combos informados estão lá", () => {
     const combos = NATAL_ITEMS.filter((i) => i.kind === "combo");
-    expect(combos).toHaveLength(6);
+    expect(combos).toHaveLength(4);
+    expect(natalItem("natal-combo-strogonoff")).toBeNull();
+    expect(natalItem("natal-combo-vegetariano")).toBeNull();
     for (const c of combos) {
       expect(c.priceCents).not.toBeNull();
       expect(c.includes?.length).toBe(4);
@@ -89,7 +91,7 @@ describe("monte seu combo (5%)", () => {
   it("combos prontos e produtos fora do Natal não contam", () => {
     const r = natalCombo([
       line("natal-combo-frango-assado", 54000),
-      line("natal-combo-strogonoff", 45000),
+      line("natal-combo-tilapia", 58500),
       line("alface", 500),
       line("natal-farofa-natalina", 8500),
     ]);

@@ -103,28 +103,6 @@ export const NATAL_ITEMS: NatalItem[] = [
     pairsWith: ["natal-pave", "natal-farofa-natalina", "natal-pudim"],
   },
   {
-    slug: "natal-combo-vegetariano",
-    name: "Vegetariano Especial",
-    kind: "combo",
-    course: "combos",
-    description: COMBO_TEXT,
-    includes: [
-      "Legumes recheados",
-      "Arroz com castanhas",
-      "Purê de macaxeira",
-      "Farofa especial de legumes",
-    ],
-    size: SERVES_4,
-    priceCents: 48000,
-    photo: stock("vegetariano"),
-    alt: "Legumes recheados com arroz com castanhas, purê de macaxeira e farofa de legumes",
-    pairsWith: [
-      "natal-farofa-nutritiva",
-      "natal-quiche-cogumelos",
-      "natal-pudim",
-    ],
-  },
-  {
     slug: "natal-combo-tilapia",
     name: "Tilápia ao Forno",
     kind: "combo",
@@ -166,24 +144,6 @@ export const NATAL_ITEMS: NatalItem[] = [
   },
 
   // Pratos principais
-  {
-    slug: "natal-combo-strogonoff",
-    name: "Strogonoff de Frango",
-    kind: "combo",
-    course: "combos",
-    description: COMBO_TEXT,
-    includes: [
-      "Strogonoff de frango",
-      "Arroz branco",
-      "Batata palha",
-      "Salada tropical",
-    ],
-    size: SERVES_4,
-    priceCents: 45000,
-    photo: foto("strogonoff-de-frango"),
-    alt: "Strogonoff de frango com arroz branco, batata palha e salada tropical",
-    pairsWith: ["natal-pave", "natal-pudim", "natal-farofa-natalina"],
-  },
   {
     slug: "natal-peru-recheado",
     name: "Peru recheado com farofa natalina",

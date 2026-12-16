@@ -304,3 +304,4 @@ Pedido do Paulo: tudo com foto, escolhendo as que menos parecem "foto de interne
 - Quiches ganham seção própria ("Quiches"): fotos reais em faixa e todas as receitas em lista de cardápio (nome, preço, botão). Em qualquer seção, item sem foto aparece em lista abaixo dos cartões, sem foto de banco.
 
 - 16/12/2026 (D-069, complemento): quiches de bacalhau, brie com damasco e cogumelos a R$ 170; todas as quiches no aro 26 (informado pelo Paulo).
+- 16/12/2026 (D-068, complemento): saem os combos Vegetariano Especial e Strogonoff de Frango (pedido do Paulo). Combos a partir de R$ 540.
