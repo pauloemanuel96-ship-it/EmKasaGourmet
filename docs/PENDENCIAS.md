@@ -136,3 +136,10 @@ Com isso pronto, entram os botões "Continuar com Google" e "Continuar com Faceb
 - [ ] Decidir se BOX e Clube continuam com dados de demonstração (preços, pontos) ou se saem do menu até ter as regras reais.
 - [ ] Página Termos de uso (depende das regras de entrega, pagamento e cancelamento).
 - [ ] As visões públicas do catálogo (`v_store_*`) rodam com permissão do dono, de propósito, para mostrar só o que é público; revisar quando os produtos forem cadastrados no banco.
+
+## Natal (15/12/2026)
+
+- [ ] Preço das quiches de bacalhau, brie com damasco e cogumelos.
+- [ ] Tamanho (aro) das quiches novas.
+- [ ] Confirmar na ficha técnica que a quiche de verduras e castanha é vegana e sem glúten (o nome promete isso à cliente).
+- [ ] Fotos reais das quiches novas e do Frango à Parmegiana (hoje aparecem em lista, sem foto).

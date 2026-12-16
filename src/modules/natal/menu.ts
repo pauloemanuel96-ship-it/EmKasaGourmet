@@ -8,12 +8,18 @@ import { NATAL_STOCK, unsplash } from "@/lib/stock-photos";
  *
  * Regras do cardápio (Paulo, 30/11/2026): sem camarão, peixe de couro, carne
  * suína ou macarrão com queijo. Combos servem 4 pessoas. Farofas em travessa
- * para 6 pessoas (a confirmar). Ingredientes e alergênicos são confirmados no pedido, nunca
+ * para 10 pessoas. Ingredientes e alergênicos são confirmados no pedido, nunca
  * deduzidos por esta lista.
  */
 
 export type NatalCourseId =
-  "combos" | "principais" | "entradas" | "saladas" | "farofas" | "sobremesas";
+  | "combos"
+  | "principais"
+  | "entradas"
+  | "quiches"
+  | "saladas"
+  | "farofas"
+  | "sobremesas";
 
 export type NatalItem = {
   slug: string;
@@ -36,7 +42,8 @@ export type NatalItem = {
 export const NATAL_COURSES: { id: NatalCourseId; title: string }[] = [
   { id: "combos", title: "Combos para 4 pessoas" },
   { id: "principais", title: "Pratos principais" },
-  { id: "entradas", title: "Entradas e quiches" },
+  { id: "entradas", title: "Entradas" },
+  { id: "quiches", title: "Quiches" },
   { id: "saladas", title: "Saladas e acompanhamentos" },
   { id: "farofas", title: "Farofas especiais" },
   { id: "sobremesas", title: "Sobremesas" },
@@ -55,7 +62,7 @@ const stock = (k: keyof typeof NATAL_STOCK) => unsplash(NATAL_STOCK[k]);
 const COMBO_TEXT =
   "Combo completo para 4 pessoas: o prato principal e três acompanhamentos, prontos para a mesa.";
 const SERVES_4 = "Serve 4 pessoas";
-const TRAVESSA_6 = "Travessa para 6 pessoas";
+const TRAVESSA_10 = "Travessa para 10 pessoas";
 
 export const NATAL_ITEMS: NatalItem[] = [
   // Combos para 4 pessoas
@@ -212,6 +219,22 @@ export const NATAL_ITEMS: NatalItem[] = [
 
   // Entradas e quiches
   {
+    slug: "natal-frango-parmegiana",
+    name: "Frango à Parmegiana",
+    kind: "individual",
+    course: "principais",
+    description: "Frango à parmegiana para servir 4 pessoas.",
+    size: "Serve 4 pessoas",
+    priceCents: 20000,
+    photo: null,
+    alt: "Frango à parmegiana",
+    pairsWith: [
+      "natal-arroz-natalino",
+      "natal-farofa-natalina",
+      "natal-quiche-tres-queijos",
+    ],
+  },
+  {
     slug: "natal-bolinho-de-bacalhau",
     name: "Bolinho de bacalhau",
     kind: "individual",
@@ -232,7 +255,7 @@ export const NATAL_ITEMS: NatalItem[] = [
     slug: "natal-quiche-de-bacalhau",
     name: "Quiche de bacalhau",
     kind: "individual",
-    course: "entradas",
+    course: "quiches",
     description:
       "Massa crocante com recheio cremoso e lascas de bacalhau, gratinada no forno.",
     size: "Aro 26",
@@ -249,7 +272,7 @@ export const NATAL_ITEMS: NatalItem[] = [
     slug: "natal-quiche-brie-damasco",
     name: "Quiche de brie com damasco",
     kind: "individual",
-    course: "entradas",
+    course: "quiches",
     description: "Recheio cremoso coberto com fatias de brie e damascos.",
     size: "Aro 26",
     priceCents: null,
@@ -265,7 +288,7 @@ export const NATAL_ITEMS: NatalItem[] = [
     slug: "natal-quiche-cogumelos",
     name: "Quiche de cogumelos",
     kind: "individual",
-    course: "entradas",
+    course: "quiches",
     description: "Recheio cremoso de cogumelos, finalizado com tomilho fresco.",
     size: "Aro 26",
     priceCents: null,
@@ -279,6 +302,111 @@ export const NATAL_ITEMS: NatalItem[] = [
   },
 
   // Saladas e acompanhamentos
+  {
+    slug: "natal-quiche-queijo-tomate-seco",
+    name: "Quiche de queijo e tomate seco",
+    kind: "individual",
+    course: "quiches",
+    description: "Quiche de queijo com tomate seco, assada no forno.",
+    priceCents: 15000,
+    photo: null,
+    alt: "Quiche de queijo e tomate seco",
+    pairsWith: [
+      "natal-salada-grao-de-bico",
+      "natal-arroz-natalino",
+      "natal-farofa-natalina",
+    ],
+  },
+  {
+    slug: "natal-quiche-tres-queijos",
+    name: "Quiche 3 queijos",
+    kind: "individual",
+    course: "quiches",
+    description: "Quiche com recheio de três queijos, assada no forno.",
+    priceCents: 15000,
+    photo: null,
+    alt: "Quiche 3 queijos",
+    pairsWith: [
+      "natal-salada-grao-de-bico",
+      "natal-arroz-natalino",
+      "natal-farofa-natalina",
+    ],
+  },
+  {
+    slug: "natal-quiche-vegana-tomate-seco-palmito",
+    name: "Quiche vegana de tomate seco e palmito",
+    kind: "individual",
+    course: "quiches",
+    description: "Quiche vegana com tomate seco e palmito.",
+    priceCents: 17000,
+    photo: null,
+    alt: "Quiche vegana de tomate seco e palmito",
+    pairsWith: [
+      "natal-salada-grao-de-bico",
+      "natal-farofa-nutritiva",
+      "natal-quiche-verduras-castanha",
+    ],
+  },
+  {
+    slug: "natal-quiche-verduras-castanha",
+    name: "Quiche de verduras e castanha, vegana e sem glúten",
+    kind: "individual",
+    course: "quiches",
+    description: "Quiche vegana e sem glúten, com verduras e castanha.",
+    priceCents: 17000,
+    photo: null,
+    alt: "Quiche de verduras e castanha, vegana e sem glúten",
+    pairsWith: [
+      "natal-quiche-vegana-tomate-seco-palmito",
+      "natal-farofa-nutritiva",
+      "natal-salada-grao-de-bico",
+    ],
+  },
+  {
+    slug: "natal-quiche-soja-queijo",
+    name: "Quiche de soja e queijo",
+    kind: "individual",
+    course: "quiches",
+    description: "Quiche de soja com queijo, assada no forno.",
+    priceCents: 15000,
+    photo: null,
+    alt: "Quiche de soja e queijo",
+    pairsWith: [
+      "natal-farofa-nutritiva",
+      "natal-salada-grao-de-bico",
+      "natal-arroz-natalino",
+    ],
+  },
+  {
+    slug: "natal-quiche-carne-queijo",
+    name: "Quiche de carne e queijo",
+    kind: "individual",
+    course: "quiches",
+    description: "Quiche de carne com queijo, assada no forno.",
+    priceCents: 15000,
+    photo: null,
+    alt: "Quiche de carne e queijo",
+    pairsWith: [
+      "natal-salada-grao-de-bico",
+      "natal-arroz-natalino",
+      "natal-farofa-natalina",
+    ],
+  },
+  {
+    slug: "natal-quiche-frango",
+    name: "Quiche de frango",
+    kind: "individual",
+    course: "quiches",
+    description: "Quiche de frango, assada no forno.",
+    priceCents: 15000,
+    photo: null,
+    alt: "Quiche de frango",
+    pairsWith: [
+      "natal-salada-grao-de-bico",
+      "natal-arroz-natalino",
+      "natal-farofa-natalina",
+    ],
+  },
   {
     slug: "natal-salada-grao-de-bico",
     name: "Salada de grão-de-bico com lascas de bacalhau",
@@ -311,7 +439,7 @@ export const NATAL_ITEMS: NatalItem[] = [
     ],
   },
 
-  // Farofas especiais (travessa para 6 pessoas)
+  // Farofas especiais (travessa para 10 pessoas)
   {
     slug: "natal-farofa-natalina",
     name: "Farofa Natalina",
@@ -319,8 +447,8 @@ export const NATAL_ITEMS: NatalItem[] = [
     course: "farofas",
     description:
       "Farofa especial com ingredientes selecionados e toque natalino.",
-    size: TRAVESSA_6,
-    priceCents: 8500,
+    size: TRAVESSA_10,
+    priceCents: 7000,
     photo: foto("farofa-natalina"),
     alt: "Travessa de farofa natalina",
     pairsWith: ["natal-peru-recheado", "natal-arroz-natalino", "natal-pudim"],
@@ -332,8 +460,8 @@ export const NATAL_ITEMS: NatalItem[] = [
     course: "farofas",
     description:
       "Receita própria preparada com soja, gergelim, farinha de linhaça, farinha de aveia, farinha de mandioca e azeite.",
-    size: TRAVESSA_6,
-    priceCents: 9000,
+    size: TRAVESSA_10,
+    priceCents: 7000,
     photo: "/fotos/farofa-nutritiva-de-soja.webp",
     alt: "Farofa Nutritiva numa tigela, com grãos de soja ao fundo",
     pairsWith: ["natal-quiche-cogumelos", "natal-arroz-natalino", "natal-pave"],

@@ -45,7 +45,10 @@ describe("cardápio de Natal", () => {
       expect(c.includes?.length).toBe(4);
     }
     expect(natalItem("natal-combo-bacalhau")?.priceCents).toBe(84000);
-    expect(natalItem("natal-farofa-nutritiva")?.priceCents).toBe(9000);
+    expect(natalItem("natal-farofa-nutritiva")?.priceCents).toBe(7000);
+    expect(natalItem("natal-farofa-natalina")?.size).toBe("Travessa para 10 pessoas");
+    expect(natalItem("natal-frango-parmegiana")?.priceCents).toBe(20000);
+    expect(natalItem("natal-quiche-verduras-castanha")?.priceCents).toBe(17000);
     expect(natalItem("natal-pudim")?.priceCents).toBeNull();
   });
 

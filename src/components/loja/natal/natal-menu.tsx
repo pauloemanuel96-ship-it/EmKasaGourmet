@@ -93,6 +93,93 @@ function Card({ item, priority }: { item: NatalItem; priority: boolean }) {
   );
 }
 
+/** Item sem foto: linha de cardápio, como num menu impresso. */
+function MenuRow({ item }: { item: NatalItem }) {
+  const product = productOf(item.slug);
+  return (
+    <li className="group relative flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:gap-6">
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline gap-3">
+          <h4 className="font-serif text-xl leading-snug text-[#faf6ee] sm:text-2xl">
+            <Link
+              href={`/produto/${item.slug}`}
+              className="after:absolute after:inset-0 after:content-[''] hover:underline hover:decoration-[#f3dfa2]/60 hover:underline-offset-4"
+            >
+              {item.name}
+            </Link>
+          </h4>
+          <span
+            aria-hidden="true"
+            className="hidden h-px flex-1 translate-y-[-0.3em] border-b border-dotted border-[#f3dfa2]/35 sm:block"
+          />
+          <p
+            className="ml-auto shrink-0 font-medium whitespace-nowrap sm:ml-0 sm:text-lg"
+            style={{ color: GOLD }}
+          >
+            {item.priceCents !== null
+              ? formatCents(item.priceCents)
+              : "Preço a definir"}
+          </p>
+        </div>
+        <p className="mt-1 text-sm text-[#faf6ee]/70">
+          {item.description}
+          {item.size && (
+            <span className="text-[#faf6ee]/50"> · {item.size}</span>
+          )}
+        </p>
+      </div>
+      <div className="relative z-10 shrink-0">
+        <NatalAdd product={product} />
+      </div>
+    </li>
+  );
+}
+
+function MenuList({ items }: { items: NatalItem[] }) {
+  return (
+    <ul className="divide-y divide-[#f3dfa2]/15 border-y border-[#f3dfa2]/15">
+      {items.map((item) => (
+        <MenuRow key={item.slug} item={item} />
+      ))}
+    </ul>
+  );
+}
+
+/** Quiches: fotos reais em faixa + todas as receitas em formato de cardápio. */
+function QuicheMenu({ items }: { items: NatalItem[] }) {
+  const withPhoto = items.filter((i) => i.photo);
+  return (
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
+      <div className="grid grid-cols-3 gap-3 lg:sticky lg:top-28 lg:grid-cols-1">
+        {withPhoto.slice(0, 3).map((item, i) => (
+          <figure
+            key={item.slug}
+            className={`relative overflow-hidden rounded-(--radius-media) border border-[#f3dfa2]/20 ${i === 0 ? "aspect-square lg:aspect-[16/10]" : "aspect-square lg:aspect-[16/7]"}`}
+          >
+            <NatalPhoto
+              src={item.photo}
+              alt={item.alt}
+              name={item.name}
+              priority={false}
+              sizes="(min-width: 1024px) 460px, 33vw"
+            />
+            <figcaption className="absolute inset-x-0 bottom-0 hidden bg-gradient-to-t from-[#08130d]/90 to-transparent px-3 pt-8 pb-2 text-xs text-[#faf6ee]/85 sm:block">
+              {item.name}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div>
+        <p className="mb-2 text-sm text-[#faf6ee]/70">
+          Escolha os sabores e some aos pratos individuais: a partir de 3
+          itens, você ganha 5% de desconto.
+        </p>
+        <MenuList items={items} />
+      </div>
+    </div>
+  );
+}
+
 function ComboMeter() {
   const lines = useDemo(cartLines);
   const combo = natalCombo(lines);
@@ -185,7 +272,7 @@ export function NatalMenu() {
                 onClick={() => setFilter(c.id)}
                 className={`min-h-10 shrink-0 rounded-full border px-4 text-sm font-medium whitespace-nowrap transition-colors ${on ? "border-[#f3dfa2] bg-[#f3dfa2] text-[#3d1216]" : "border-[#faf6ee]/20 text-[#faf6ee]/85 hover:border-[#f3dfa2]/60"}`}
               >
-                {c.id === "combos" ? "Combos para 6" : c.title}
+                {c.id === "combos" ? "Combos para 4" : c.title}
               </button>
             );
           },
@@ -209,11 +296,30 @@ export function NatalMenu() {
               {course.title}
               <span className="text-sm text-[#faf6ee]/50">{items.length}</span>
             </h3>
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {items.map((item) => (
-                <Card key={item.slug} item={item} priority={index++ < 2} />
-              ))}
-            </ul>
+            {course.id === "quiches" ? (
+              <QuicheMenu items={items} />
+            ) : (
+              <>
+                {items.some((i) => i.photo) && (
+                  <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    {items
+                      .filter((i) => i.photo)
+                      .map((item) => (
+                        <Card
+                          key={item.slug}
+                          item={item}
+                          priority={index++ < 2}
+                        />
+                      ))}
+                  </ul>
+                )}
+                {items.some((i) => !i.photo) && (
+                  <div className={items.some((i) => i.photo) ? "mt-6" : ""}>
+                    <MenuList items={items.filter((i) => !i.photo)} />
+                  </div>
+                )}
+              </>
+            )}
           </div>
         );
       })}

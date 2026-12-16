@@ -297,3 +297,8 @@ Pedido do Paulo: tudo com foto, escolhendo as que menos parecem "foto de interne
 - O Strogonoff de Frango vai para o fim da lista de combos (pedido do Paulo: dar preferência aos outros).
 - Pratos principais sem peso no cartão (Peru Recheado e Lombo de Bacalhau).
 - Fotos novas enviadas pelo Paulo: Tilápia ao Forno, Farofa Natalina, Strogonoff de Frango, Medalhão ao Molho Madeira (Natal); Laranja-lima, Laranja, Abacate, Jaca, Feijão-carioca, Fava e Feijão-preto (Horta, em `public/fotos/horta/`). A Horta aceita foto local ou Unsplash.
+
+## D-069 — Natal: novos itens, preços e itens sem foto em formato de cardápio · **Aceita (15/12/2026)**
+
+- Itens e preços informados pelo Paulo: 7 quiches novas (queijo e tomate seco, 3 queijos, soja e queijo, carne e queijo e frango a R$ 150; vegana de tomate seco e palmito e de verduras e castanha, vegana e sem glúten, a R$ 170), Frango à Parmegiana para 4 pessoas (R$ 200, prato principal) e farofas Natalina e Nutritiva em travessa para 10 pessoas a R$ 70.
+- Quiches ganham seção própria ("Quiches"): fotos reais em faixa e todas as receitas em lista de cardápio (nome, preço, botão). Em qualquer seção, item sem foto aparece em lista abaixo dos cartões, sem foto de banco.
