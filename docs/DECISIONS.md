@@ -302,3 +302,5 @@ Pedido do Paulo: tudo com foto, escolhendo as que menos parecem "foto de interne
 
 - Itens e preços informados pelo Paulo: 7 quiches novas (queijo e tomate seco, 3 queijos, soja e queijo, carne e queijo e frango a R$ 150; vegana de tomate seco e palmito e de verduras e castanha, vegana e sem glúten, a R$ 170), Frango à Parmegiana para 4 pessoas (R$ 200, prato principal) e farofas Natalina e Nutritiva em travessa para 10 pessoas a R$ 70.
 - Quiches ganham seção própria ("Quiches"): fotos reais em faixa e todas as receitas em lista de cardápio (nome, preço, botão). Em qualquer seção, item sem foto aparece em lista abaixo dos cartões, sem foto de banco.
+
+- 16/12/2026 (D-069, complemento): quiches de bacalhau, brie com damasco e cogumelos a R$ 170; todas as quiches no aro 26 (informado pelo Paulo).

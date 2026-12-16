@@ -139,7 +139,7 @@ Com isso pronto, entram os botões "Continuar com Google" e "Continuar com Faceb
 
 ## Natal (15/12/2026)
 
-- [ ] Preço das quiches de bacalhau, brie com damasco e cogumelos.
-- [ ] Tamanho (aro) das quiches novas.
+- [x] Preço das quiches de bacalhau, brie com damasco e cogumelos: R$ 170 (16/12).
+- [x] Tamanho das quiches novas: todas aro 26 (16/12).
 - [ ] Confirmar na ficha técnica que a quiche de verduras e castanha é vegana e sem glúten (o nome promete isso à cliente).
 - [ ] Fotos reais das quiches novas e do Frango à Parmegiana (hoje aparecem em lista, sem foto).
