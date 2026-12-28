@@ -305,3 +305,11 @@ Pedido do Paulo: tudo com foto, escolhendo as que menos parecem "foto de interne
 
 - 16/12/2026 (D-069, complemento): quiches de bacalhau, brie com damasco e cogumelos a R$ 170; todas as quiches no aro 26 (informado pelo Paulo).
 - 16/12/2026 (D-068, complemento): saem os combos Vegetariano Especial e Strogonoff de Frango (pedido do Paulo). Combos a partir de R$ 540.
+
+## D-070 — Integração com o Chama e Fecha · **Aceita (28/12/2026)**
+
+- A lista enviada no carrinho continua salva em `order_requests` e também vai para o Chama e Fecha como solicitação "A confirmar". O código EMK evita pedido repetido. Se o envio falhar, nada muda para o cliente e o botão do painel reenvia as listas com situação "Novo".
+- Painel → Configurações → "Atualizar catálogo" manda os produtos reais. Demonstração não vai. "Em breve", indisponível e Natal depois do prazo vão desligados. Produto sem preço vai sem valor, e o agente não informa preço.
+- Alergênicos: a descrição enviada diz que quem confirma é a equipe.
+- A chave fica só no servidor (`CHAMAEFECHA_API_KEY`). Sem ela, o site funciona como antes.
+- O andamento do pedido é acompanhado no Chama e Fecha. A situação ainda não volta para o painel do site.

@@ -1,10 +1,12 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { after } from "next/server";
 import { COURSES, productBySlug } from "@/demo/data";
 import { createClient } from "@/lib/supabase/server";
 import { requireStaff } from "@/modules/auth/staff";
 import { getStoreCatalog } from "@/modules/catalogo/store";
+import { sendToChamaeFecha } from "@/modules/chamaefecha/client";
 import type { FormState } from "@/modules/conta/schemas";
 import { orderUpdateSchema, sendOrderSchema } from "./schemas";
 import { buildOrder, whatsappSummary } from "./summary";
@@ -133,6 +135,20 @@ export async function sendOrder(
       };
     }
     const code = String((data as { code: string }).code);
+    // Depois da resposta: quem compra não espera por isto.
+    after(() =>
+      sendToChamaeFecha({
+        code,
+        items: order.items,
+        discountCents: order.discountCents,
+        fulfillment: d.fulfillment,
+        neighborhood: d.neighborhood,
+        desiredDate: d.desiredDate,
+        notes: d.notes,
+        name: d.name,
+        phone: d.phone,
+      }),
+    );
     return {
       status: "ok",
       code,

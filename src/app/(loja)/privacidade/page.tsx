@@ -40,7 +40,7 @@ const SECTIONS: { title: string; body: string[] }[] = [
   {
     title: "Com quem compartilhamos",
     body: [
-      "Usamos fornecedores para hospedar o site e o banco de dados (Vercel e Supabase), que podem guardar dados fora do Brasil com as garantias exigidas pela LGPD. O WhatsApp é usado quando você escolhe falar por lá. Não vendemos seus dados.",
+      "Usamos fornecedores para hospedar o site e o banco de dados (Vercel e Supabase), que podem guardar dados fora do Brasil com as garantias exigidas pela LGPD. Se você envia uma lista de pedido, seu nome, telefone e os itens também vão para o Chama e Fecha, o sistema que a equipe usa para atender e organizar pedidos. O WhatsApp é usado quando você escolhe falar por lá. Não vendemos seus dados.",
     ],
   },
   {
