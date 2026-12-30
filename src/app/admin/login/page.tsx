@@ -15,7 +15,7 @@ export default function AdminLoginPage() {
         </p>
         <h1 className="text-3xl">Entrar</h1>
         <p className="text-ink-600">
-          Enviamos um link de acesso para o seu e-mail. Sem senha para lembrar.
+          Use a sua senha ou receba um link de acesso no e-mail.
         </p>
       </div>
       <LoginForm />

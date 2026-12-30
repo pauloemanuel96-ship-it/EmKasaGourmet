@@ -1,0 +1,22 @@
+{
+  "id": "/admin",
+  "name": "Painel Emkasa",
+  "short_name": "Painel Emkasa",
+  "description": "Pedidos, produtos e configurações da Emkasa Gourmet.",
+  "lang": "pt-BR",
+  "start_url": "/admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "background_color": "#1f3a2b",
+  "theme_color": "#1f3a2b",
+  "icons": [
+    { "src": "/icons/painel-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/painel-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "/icons/painel-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,13 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
-import { sendMagicLink } from "@/modules/auth/actions";
+import { signInStaff } from "@/modules/auth/actions";
 import type { LoginState } from "@/modules/auth/schemas";
 
 const initial: LoginState = { status: "idle" };
+const field =
+  "border-ink-600/40 bg-paper min-h-12 rounded-(--radius-control) border px-3 text-base";
 
 export function LoginForm() {
-  const [state, action, pending] = useActionState(sendMagicLink, initial);
+  const [state, action, pending] = useActionState(signInStaff, initial);
 
   if (state.status === "sent") {
     return (
@@ -16,6 +19,8 @@ export function LoginForm() {
       </p>
     );
   }
+
+  const error = state.status === "error" ? state : null;
 
   return (
     <form action={action} className="flex flex-col gap-4" noValidate>
@@ -27,26 +32,55 @@ export function LoginForm() {
           id="email"
           name="email"
           type="email"
-          autoComplete="email"
+          autoComplete="username"
           inputMode="email"
           required
-          aria-invalid={state.status === "error"}
-          aria-describedby={state.status === "error" ? "email-erro" : undefined}
-          className="border-ink-600/40 bg-paper min-h-11 rounded-(--radius-control) border px-3 text-base"
+          defaultValue={error?.email}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? "login-erro" : undefined}
+          className={field}
         />
-        {state.status === "error" && (
-          <p id="email-erro" className="text-danger-600 text-sm">
-            {state.message}
-          </p>
-        )}
       </div>
+      <div className="flex flex-col gap-2">
+        <label htmlFor="password" className="font-medium">
+          Senha
+        </label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autoComplete="current-password"
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? "login-erro" : undefined}
+          className={field}
+        />
+      </div>
+      {error && (
+        <p id="login-erro" role="alert" className="text-danger-600 text-sm">
+          {error.message}
+        </p>
+      )}
       <button
         type="submit"
+        name="modo"
+        value="senha"
         disabled={pending}
-        className="bg-forest-900 text-cream-50 hover:bg-forest-700 min-h-11 rounded-(--radius-control) px-4 font-medium disabled:opacity-60"
+        className="bg-forest-900 text-cream-50 hover:bg-forest-700 min-h-12 rounded-(--radius-control) px-4 font-medium disabled:opacity-60"
       >
-        {pending ? "Enviando…" : "Receber link de acesso"}
+        {pending ? "Aguarde…" : "Entrar"}
       </button>
+      <button
+        type="submit"
+        name="modo"
+        value="link"
+        disabled={pending}
+        className="border-ink-600/40 min-h-12 rounded-(--radius-control) border px-4 font-medium disabled:opacity-60"
+      >
+        Receber link por e-mail
+      </button>
+      <Link href="/entrar" className="text-ink-600 text-sm underline">
+        Criar ou trocar a senha
+      </Link>
     </form>
   );
 }

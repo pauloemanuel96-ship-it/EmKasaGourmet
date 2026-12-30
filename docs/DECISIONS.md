@@ -313,3 +313,9 @@ Pedido do Paulo: tudo com foto, escolhendo as que menos parecem "foto de interne
 - Alergênicos: a descrição enviada diz que quem confirma é a equipe.
 - A chave fica só no servidor (`CHAMAEFECHA_API_KEY`). Sem ela, o site funciona como antes.
 - O andamento do pedido é acompanhado no Chama e Fecha. A situação ainda não volta para o painel do site.
+
+## D-071 — Painel como app e login com senha · **Aceita (30/12/2026)**
+
+- O painel tem manifesto próprio (`public/painel.webmanifest`, escopo `/admin`) e ícone próprio. Quem instala a partir do painel ganha um app separado da loja.
+- O manifesto fica fora de `/admin` porque o navegador o busca sem a sessão e receberia a tela de login.
+- O login do painel aceita senha, além do link por e-mail. A equipe cria a senha em `/minha-casa/senha`, já logada, ou por "Esqueci a senha" em `/entrar`. O papel continua conferido no servidor e no banco.

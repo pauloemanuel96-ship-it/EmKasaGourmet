@@ -10,5 +10,5 @@ export const loginSchema = z.object({
 
 export type LoginState =
   | { status: "idle" }
-  | { status: "error"; message: string }
+  | { status: "error"; message: string; email?: string }
   | { status: "sent"; message: string };

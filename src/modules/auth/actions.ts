@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { signInSchema } from "@/modules/conta/schemas";
 import { siteUrl } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
 import { loginSchema, type LoginState } from "./schemas";
@@ -43,6 +44,48 @@ export async function sendMagicLink(
   }
 
   return { status: "sent", message: SENT_MESSAGE };
+}
+
+/**
+ * Tela de login do painel: senha ou link por e-mail. A senha serve para o app
+ * instalado no celular, onde o link do e-mail pode abrir em outro navegador.
+ * O papel continua sendo conferido no painel e no banco.
+ */
+export async function signInStaff(
+  prev: LoginState,
+  formData: FormData,
+): Promise<LoginState> {
+  const email = String(formData.get("email") ?? "").trim();
+  if (formData.get("modo") === "link") {
+    const result = await sendMagicLink(prev, formData);
+    return result.status === "error" ? { ...result, email } : result;
+  }
+
+  const parsed = signInSchema.safeParse({
+    email,
+    password: String(formData.get("password") ?? ""),
+  });
+  if (!parsed.success) {
+    return {
+      status: "error",
+      message: parsed.error.issues[0]?.message ?? "Confira os dados.",
+      email,
+    };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signInWithPassword(parsed.data);
+  if (error) {
+    return {
+      status: "error",
+      message:
+        error.status === 429
+          ? "Muitas tentativas. Aguarde alguns minutos e tente de novo."
+          : "E-mail ou senha incorretos.",
+      email,
+    };
+  }
+  redirect("/admin");
 }
 
 export async function signOut() {
